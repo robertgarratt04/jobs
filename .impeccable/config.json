@@ -1,0 +1,44 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-color",
+        "value": "#000",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-02T08:33:57.097Z",
+        "reason": "CLAUDE.md: .cvp CV preview mirrors the printed CV (black on white) and must keep its look; recorded in DESIGN.md Known Exceptions"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "filler/test/fixtures/lever.html"
+        ],
+        "createdAt": "2026-12-05T14:27:20.291Z",
+        "reason": "Claude: test fixture imitating a third-party ATS form for the filler's tests, not a JOBS design surface"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "filler/test/fixtures/greenhouse.html"
+        ],
+        "createdAt": "2026-12-05T14:27:20.304Z",
+        "reason": "Claude: test fixture imitating a third-party ATS form for the filler's tests, not a JOBS design surface"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "filler/test/fixtures/lever.html"
+        ],
+        "createdAt": "2026-12-05T14:27:20.317Z",
+        "reason": "Claude: test fixture copying Lever's own heading structure (h2 then h4) so the filler is tested on real-shaped markup"
+      }
+    ]
+  }
+}

@@ -1,0 +1,139 @@
+<!doctype html><meta charset="utf-8"><title>Job Application for Data Intern at Example Co</title>
+<style>
+  body{font:14px system-ui;max-width:720px;margin:20px auto}
+  .select{margin:14px 0}.select-shell{position:relative}
+  .select__control{display:flex;align-items:center;border:1px solid #999;min-height:34px;padding:0 6px}
+  .select__value-container{flex:1;position:relative}.select__input{border:0;outline:0;width:100%;font:inherit}
+  .select__placeholder,.select__single-value{position:absolute;left:0;top:2px;pointer-events:none;color:#666}.select__single-value{color:#000}
+  .select__menu{position:absolute;left:0;right:0;top:100%;background:#fff;border:1px solid #999;z-index:5}
+  .select__option{padding:4px 8px;cursor:pointer}.select__option:hover{background:#eef}
+  label{display:block;font-weight:600}input[type=text],input[type=email],input[type=tel],input[type=number],select{width:100%;padding:6px}
+  .field{margin:14px 0}
+</style>
+<!-- Built like the embedded Greenhouse form (job-boards.greenhouse.io/embed, live run on):
+     react-select dropdowns with an invisible required input each, async lists that need typing,
+     an education block (school--0, degree--0, discipline--0, start/end month and year). Invented data. -->
+<form id="application-form" onsubmit="window.__submitted = true; return false">
+  <h2>Apply for this job</h2>
+  <p class="instructions">Please complete the form below. Fields marked with * are required. We review every application.</p>
+  <div class="field"><label for="first_name">First Name *</label><input type="text" id="first_name" name="first_name" aria-required="true"></div>
+  <div class="field"><label for="last_name">Last Name *</label><input type="text" id="last_name" name="last_name" aria-required="true"></div>
+  <div class="field"><label for="email">Email *</label><input type="email" id="email" name="email" aria-required="true"></div>
+  <div class="field phone-row"><span id="cc-l">Country code</span>
+    <button type="button" role="combobox" id="cc" aria-labelledby="cc-l" aria-controls="cc-list" aria-expanded="false">Select</button>
+    <ul role="listbox" id="cc-list" hidden><li role="option">United States +1</li><li role="option">France +33</li><li role="option">Italy +39</li></ul>
+    <label for="phone">Phone</label><input type="tel" id="phone" name="phone"></div>
+  <div id="loc"></div>
+  <div class="field"><label for="resume">Resume/CV *</label><input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx"></div>
+  <div class="field"><label for="question_5">LinkedIn Profile</label><input type="text" id="question_5" name="question_5"></div>
+  <div id="qs"></div>
+  <div class="field"><label for="question_2">When did you first hear about Example Co? *</label><input type="text" id="question_2" name="question_2" aria-required="true"></div>
+  <div class="education--container">
+    <h3>Education</h3>
+    <p>Please list your current or most recent degree.</p>
+    <div id="edu"></div>
+    <div class="field"><label for="start-year--0">Start date year *</label><input type="number" id="start-year--0" name="start-year--0" aria-required="true"></div>
+    <div id="edu2"></div>
+    <div class="field"><label for="end-year--0">End date year *</label><input type="number" id="end-year--0" name="end-year--0" aria-required="true"></div>
+  </div>
+  <div class="employment--container">
+    <h3>Employment</h3>
+    <div id="emp"></div>
+    <div class="field"><label for="company-other--0">If other, please specify</label><input type="text" id="company-other--0" name="company-other--0"></div>
+  </div>
+  <p class="instructions">The next questions help us understand your academic background. Please answer for the school you attended before university.</p>
+  <div class="field"><label id="question_10-label">Where did you attend high school/secondary school?</label>
+    <p class="description">Include the city. If you attended more than one school, list the last one.</p>
+    <input type="text" id="question_10" name="question_10"></div>
+  <div class="field"><label for="question_20">What is your cumulative GPA? *</label><select id="question_20" name="question_20" aria-required="true"><option value="">Select...</option><option>&lt; 3.0</option><option>3.0–3.49</option><option>3.5–4.0</option></select></div>
+  <div id="q21"></div>
+  <div class="field"><label for="question_22">Options may not cover all global grading systems. If your school uses a different system, please explain your GPA.</label><textarea id="question_22" name="question_22"></textarea></div>
+  <div id="q11"></div>
+  <div class="field"><label for="question_12">If yes, please provide your dates of employment</label><input type="text" id="question_12" name="question_12"></div>
+  <button type="submit">Submit application</button>
+</form>
+<script>
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const PLACES = ['Turin, Piedmont, Italy', 'Rome, Georgia, United States', 'Romeoville, Illinois, United States', 'Paris, Île-de-France, France', 'Lyon, Auvergne-Rhône-Alpes, France'];
+const SCHOOLS = ['Université de Lyon 2', 'University of Lyon', 'Lyon Business School', 'University of Lagos', 'Universidad de León'];
+const DEFS = {
+  'candidate-location': { label: 'Location (City)', async: q => PLACES.filter(p => p.toLowerCase().startsWith(q.toLowerCase())) },
+  question_1: { label: 'How did you hear about this job?', options: ['Company website', 'LinkedIn', 'Referral', 'Other'] },
+  question_3: { label: 'Are you legally authorized to work in the European Union?', options: ['Yes', 'No'] },
+  question_4: { label: 'Country of residence', options: ['Germany', 'Spain', 'Italy'] },
+  question_6: { label: 'Which team are you most interested in?', options: ['Yes', 'No', 'Maybe'], optional: true },
+  'school--0': { label: 'School', async: q => SCHOOLS.filter(s => s.toLowerCase().includes(q.toLowerCase())) },
+  'degree--0': { label: 'Degree', options: ['High School', "Associate's Degree", "Bachelor's Degree", "Master's Degree", 'Master of Business Administration (M.B.A.)', 'Doctor of Philosophy (Ph.D.)', 'Other'] },
+  'discipline--0': { label: 'Discipline', options: ['Accounting', 'Applied Mathematics', 'Business', 'Computer Science', 'Economics', 'Engineering', 'Mathematics', 'Other', 'Statistics'] },
+  'start-month--0': { label: 'Start date month', options: MONTHS },
+  'company-name--0': { label: 'Company name', async: q => [...['Lumina Analytics', 'Lumen Technologies', 'Rosso Bistro S.r.l.'].filter(s => s.toLowerCase().includes(q.toLowerCase())), 'Other'] },
+  question_21: { label: 'What scale is your GPA on?', options: ['0.0 - 4.0', '0.0 - 5.0', '0.0 - 10.0', 'Other'] },
+  question_11: { label: 'Have you previously worked at Example Co?', options: ['Yes', 'No'] },
+  question_30: { label: 'Based on your expected graduation date, when is the earliest you would be able to start a full-time role?', options: ['Summer 2027', 'Fall 2027', 'Winter 2027/2028', 'Summer 2028'] },
+  'end-month--0': { label: 'End date month', options: MONTHS },
+};
+const rs = id => {
+  const d = DEFS[id], req = !d.optional;
+  return `<div class="select"><label id="${id}-label" for="${id}">${d.label}${req ? ' *' : ''}</label>
+  <div class="select-shell"><div class="select__control"><div class="select__value-container"><div class="select__placeholder">Select...</div>
+    <input id="${id}" class="select__input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-haspopup="true" aria-labelledby="${id}-label"${req ? ' aria-required="true"' : ''} type="text" autocomplete="off" value=""></div>
+    <button type="button" aria-label="Toggle flyout" tabindex="-1">▾</button></div>
+  <input name="${id}" type="hidden" value="">
+  <input tabindex="-1" aria-hidden="true"${req ? ' required' : ''} class="select__required-input" value="" style="opacity:0;pointer-events:none;position:absolute;bottom:0;left:0;width:100%;height:8px">
+  </div></div>`;
+};
+document.getElementById('loc').innerHTML = rs('candidate-location');
+document.getElementById('qs').innerHTML = ['question_1', 'question_3', 'question_4', 'question_6'].map(rs).join('');
+document.getElementById('edu').innerHTML = ['school--0', 'degree--0', 'discipline--0', 'start-month--0'].map(rs).join('');
+document.getElementById('edu2').innerHTML = rs('end-month--0');
+document.getElementById('emp').innerHTML = rs('company-name--0');
+document.getElementById('q21').innerHTML = rs('question_21');
+document.getElementById('q11').innerHTML = rs('question_11') + rs('question_30');
+// A plain custom dropdown that shows only the code once chosen ("France +33" → "+33").
+const cc = document.getElementById('cc'), ccl = document.getElementById('cc-list');
+cc.onclick = () => { ccl.hidden = !ccl.hidden; cc.setAttribute('aria-expanded', String(!ccl.hidden)); };
+ccl.onclick = e => { const o = e.target.closest('[role=option]'); if (!o) return; cc.textContent = o.textContent.match(/\+\d+/)[0]; ccl.hidden = true; };
+
+let timer;
+function close(input) {
+  input.closest('.select-shell').querySelector('.select__menu')?.remove();
+  input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-controls');
+}
+function open(input) {
+  const id = input.id, d = DEFS[id], q = input.value, shell = input.closest('.select-shell');
+  shell.querySelector('.select__menu')?.remove();
+  const menu = document.createElement('div'); menu.className = 'select__menu';
+  const list = document.createElement('div'); list.setAttribute('role', 'listbox'); list.id = `react-select-${id}-listbox`;
+  menu.appendChild(list); shell.appendChild(menu);
+  input.setAttribute('aria-expanded', 'true'); input.setAttribute('aria-controls', list.id);
+  const show = opts => {
+    list.innerHTML = opts.length ? '' : '<div class="select__menu-notice">No options</div>';
+    opts.forEach((o, i) => { const el = document.createElement('div'); el.setAttribute('role', 'option'); el.className = 'select__option'; el.id = `react-select-${id}-option-${i}`; el.textContent = o; list.appendChild(el); });
+  };
+  if (d.async) {
+    clearTimeout(timer);
+    if (!q) { list.innerHTML = '<div class="select__menu-notice">Type to search</div>'; return; }
+    list.innerHTML = '<div class="select__menu-notice">Loading...</div>';
+    timer = setTimeout(() => show(d.async(q)), 300);
+  } else show(d.options.filter(o => o.toLowerCase().includes(q.toLowerCase())));
+}
+function choose(input, label) {
+  const shell = input.closest('.select-shell'), vc = shell.querySelector('.select__value-container');
+  vc.querySelector('.select__placeholder, .select__single-value')?.remove();
+  const sv = document.createElement('div'); sv.className = 'select__single-value'; sv.textContent = label; vc.prepend(sv);
+  input.value = '';
+  shell.querySelector(`input[type=hidden]`).value = label;
+  shell.querySelector('.select__required-input').value = label;
+  close(input);
+}
+document.addEventListener('input', e => { if (e.target.matches('.select__input')) open(e.target); });
+document.addEventListener('keydown', e => {
+  if (!e.target.matches('.select__input')) return;
+  if (e.key === 'ArrowDown') { e.preventDefault(); open(e.target); }
+  if (e.key === 'Escape') close(e.target);
+});
+document.addEventListener('click', e => {
+  const o = e.target.closest('[role=option]'); if (!o) return;
+  choose(o.closest('.select-shell').querySelector('.select__input'), o.textContent);
+});
+</script>

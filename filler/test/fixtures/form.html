@@ -1,0 +1,20 @@
+<!doctype html><title>Apply: Data Intern at Example Co</title>
+<h1>Your details</h1>
+<form id="f" action="https://careers.example.test/sent" onsubmit="window.__submitted = true; return false">
+  <label>First name <input name="first_name"></label>
+  <label>Email <input name="email" type="email"></label>
+  <label><input type="checkbox" id="terms"> I agree to the Terms and Conditions</label>
+  <label><input type="checkbox" id="news"> Send me job alerts</label>
+  <button type="button" id="next">Next</button>
+  <button type="button" id="apply">Apply now</button>
+  <button type="button" id="send">Send application</button>
+  <button type="button" id="finish">Finish</button>
+  <a href="#" id="review" role="button">Review and submit</a>
+  <input type="submit" id="go" value="Continue">
+  <button id="plain">Save</button>
+  <button type="submit" id="submit">Submit</button>
+</form>
+<script>
+  window.__clicks = [];
+  document.addEventListener('click', e => { if (e.target.id) window.__clicks.push(e.target.id); });
+</script>

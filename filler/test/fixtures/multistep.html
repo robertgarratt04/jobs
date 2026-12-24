@@ -1,0 +1,12 @@
+<!doctype html><title>Application</title>
+<div id="app"></div>
+<script>
+  const steps = [
+    '<h2>My information</h2><label>First name <input name="first"></label><button type="button" id="next">Next</button>',
+    '<h2>Questions</h2><label>Do you need sponsorship? <select name="visa"><option></option><option>No</option><option>Yes</option></select></label><button type="button" id="next">Next</button>',
+    '<h2>Review</h2><p>Check your answers.</p><button type="button" id="submit">Submit</button>',
+  ];
+  let i = 0;
+  const show = () => { document.getElementById('app').innerHTML = steps[i]; const n = document.getElementById('next'); if (n) n.onclick = () => { i++; history.pushState({}, '', '?step=' + i); show(); }; };
+  show();
+</script>

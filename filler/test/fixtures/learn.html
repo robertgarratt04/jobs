@@ -1,0 +1,19 @@
+<!doctype html><title>Apply: Data Intern at Example Co</title>
+<h1>Your application</h1>
+<form id="f" onsubmit="window.__submitted = true; return false">
+  <p><label for="fn">First name *</label><input id="fn" name="first_name" required></p>
+  <p><label for="office">Preferred office location *</label>
+    <select id="office" name="office" required><option value="">Select…</option><option>Paris</option><option>Milan</option><option>London</option></select></p>
+  <p><label for="excel">Years of experience with Excel *</label><input id="excel" name="excel_years" required></p>
+  <p><label for="nat">Second nationality</label><input id="nat" name="nationality2"></p>
+  <p><span id="sm-l">Earliest start month</span>
+    <button type="button" id="sm" role="combobox" aria-labelledby="sm-l" aria-controls="sm-list" aria-expanded="false">Select…</button>
+    <ul role="listbox" id="sm-list" hidden><li role="option">September</li><li role="option">October</li><li role="option">November</li></ul></p>
+  <p><label for="why">What interests you about this role?</label><textarea id="why" name="interest"></textarea></p>
+  <button type="submit">Submit application</button>
+</form>
+<script>
+  const sm = document.getElementById('sm'), list = document.getElementById('sm-list');
+  sm.onclick = () => { list.hidden = !list.hidden; sm.setAttribute('aria-expanded', String(!list.hidden)); };
+  list.onclick = e => { const o = e.target.closest('[role=option]'); if (!o) return; sm.textContent = o.textContent; list.hidden = true; };
+</script>

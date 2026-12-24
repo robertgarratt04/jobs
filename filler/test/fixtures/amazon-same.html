@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>Apply | Amazon.jobs</title>
+<!-- Resume step of an Amazon.jobs application (account.amazon.jobs/…/apply, live run): the markup
+     of the real "Upload your resume" card. A resume is already on the account; the file input is hidden and
+     its visible <label for> wraps the "Replace" button. Invented file names. -->
+<style>.file-upload{display:none}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}body{font:14px system-ui;max-width:720px;margin:20px auto}</style>
+<div id="RESUME" class="question-form form0 card" role="tabpanel" aria-label="Resume"><div class="document-upload ready" id="DOCUMENTS"><h2 class="form-title">Upload your resume</h2><p class="resume-notice">We'd like to get to know you, please upload your resume.<br>The following formats are accepted: pdf, doc, docx, rtf, odt, txt file (5MB or smaller in size).<br>Please do not upload any documents containing personally identifiable information such as social security/national ID number, passport information, or banking information.</p><div class="card document-block"><div class="card-body d-flex justify-content-between"><div class="document-name-container document-image d-flex flex-column justify-content-around"><a class="document-block-title" id="doc-title" href="#">Download Test_Person_CV_Acme.pdf</a><p class="document-block-meta meta mb-0" id="doc-meta">Uploaded: Nov 30, 2026 at 6:42PM</p></div><div class="d-flex align-items-center"><label for="document-replace-input" class="document-replace-link file-input-label"><button type="submit" class="replace-button">Replace<span class="sr-only">Resume</span></button></label><input type="file" id="document-replace-input" class="file-upload"></div></div></div><a href="javascript:void(0)" class="btn btn-primary" onclick="window.__submitted = true">Save &amp; continue</a></div></div>
+<script>
+  document.querySelector('.replace-button').addEventListener('click', e => e.preventDefault());   // the label opens the picker
+  document.getElementById('document-replace-input').addEventListener('change', e => {
+    window.__replaced = (window.__replaced || 0) + 1;
+    setTimeout(() => { document.getElementById('doc-title').textContent = 'Download ' + e.target.files[0].name; document.getElementById('doc-meta').textContent = 'Uploaded: just now'; }, 200);
+  });
+</script>

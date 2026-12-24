@@ -1,0 +1,42 @@
+<!doctype html><title>Apply: documents</title>
+<style>.dz{border:2px dashed #999;padding:16px;margin:8px 0}.busy{display:inline-block;width:12px;height:12px}</style>
+<h1>Upload your documents</h1>
+<form id="f" onsubmit="window.__submitted = true; return false">
+  <!-- 1. Drop zone wrapping a hidden file input; shows a spinner, then the file name. -->
+  <div class="dz" id="cv-zone">
+    <p>Resume / CV *</p>
+    <p>Drag and drop your file here, or click to browse</p>
+    <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" style="display:none" required>
+    <span id="cv-name"></span>
+  </div>
+  <p><button type="button" id="dropbox">Upload from Dropbox</button> <button type="button" id="gdrive">Attach from Google Drive</button></p>
+
+  <!-- 2. A plain visible file input. -->
+  <p><label for="cl">Cover letter</label><input type="file" id="cl" name="cover_letter"></p>
+
+  <!-- 3. A button that opens the system file picker (the input is created on click). -->
+  <div><span>Academic transcript *</span> <button type="button" id="tr-btn">Upload file</button> <span id="tr-name"></span></div>
+
+  <!-- A catch-all field while the cover letter has its own field: left alone. -->
+  <p><label for="add">Additional documents</label><input type="file" id="add" name="attachments"></p>
+  <!-- Word only: never given a PDF. -->
+  <p><label for="ws">CV (Word version)</label><input type="file" id="ws" name="cv_word" accept=".doc,.docx"></p>
+
+  <button type="submit" id="submit">Submit application</button>
+</form>
+<script>
+  window.__clicks = [];
+  document.addEventListener('click', e => { if (e.target.id) window.__clicks.push(e.target.id); });
+  const zone = document.getElementById('cv-zone'), cv = document.getElementById('resume');
+  zone.onclick = e => { if (e.target === zone) cv.click(); };
+  cv.addEventListener('change', () => {
+    const n = document.getElementById('cv-name');
+    n.innerHTML = '<span class="spinner busy" role="progressbar">…</span>';
+    setTimeout(() => { n.textContent = '✓ ' + cv.files[0].name + ' uploaded'; }, 600);
+  });
+  document.getElementById('tr-btn').onclick = () => {
+    const i = document.createElement('input'); i.type = 'file';
+    i.onchange = () => { document.getElementById('tr-name').textContent = i.files[0].name; window.__transcript = i.files[0].name; };
+    i.click();
+  };
+</script>

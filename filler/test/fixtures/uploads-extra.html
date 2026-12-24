@@ -1,0 +1,18 @@
+<!doctype html><title>Apply: quick profile</title>
+<h1>Start with your CV</h1>
+<form id="f" onsubmit="window.__submitted = true; return false">
+  <!-- The CV asked twice: once to parse it, then in the form (like BNP B.Welcome). -->
+  <div class="dz" style="border:1px solid #ccc;padding:12px">
+    <p>Upload your CV to fill in your profile automatically</p>
+    <input type="file" id="parse" name="cv_parse" style="display:none">
+    <span id="parse-name"></span>
+  </div>
+  <p><label for="cv2">Resume</label><input type="file" id="cv2" name="resume_file" required></p>
+  <!-- No cover-letter field on this page: "Additional documents" takes the cover letter. -->
+  <p><label for="add">Additional documents</label><input type="file" id="add" name="attachments"></p>
+  <button type="submit">Submit</button>
+</form>
+<script>
+  const p = document.getElementById('parse');
+  p.addEventListener('change', () => { document.getElementById('parse-name').textContent = p.files[0].name + ' (parsed)'; });
+</script>

@@ -1,0 +1,21 @@
+<!doctype html><title>Apply: contact details</title>
+<h1 id="h">Contact details</h1>
+<form id="f" onsubmit="window.__submitted = true; return false">
+  <p><label for="em">Email *</label><input id="em" type="email" required></p>
+  <p><label for="ph1">Mobile phone *</label><input id="ph1" type="tel" required></p>
+  <p><label for="ph2">Phone number (we call this one) *</label><input id="ph2" type="tel" required></p>
+</form>
+<script>
+  // Like many ATS forms. None of this is the user: the site changes the values on its own.
+  const national = v => { const d = v.replace(/\D/g, '').replace(/^33/, ''); return '0' + d.replace(/(\d)(\d{2})(\d{2})(\d{2})(\d{2})/, '$1 $2 $3 $4 $5'); };
+  const fire = el => { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
+  // Email in capitals, right away.
+  const em = document.getElementById('em');
+  em.addEventListener('input', () => setTimeout(() => { em.value = em.value.toUpperCase(); fire(em); }, 0));
+  // Mobile: reformatted to national format right away.
+  const ph1 = document.getElementById('ph1');
+  ph1.addEventListener('input', () => setTimeout(() => { if (ph1.value.startsWith('+')) { ph1.value = national(ph1.value); fire(ph1); } }, 0));
+  // Phone: reformatted on blur, after the tool has moved on (or when the user clicks elsewhere).
+  const ph2 = document.getElementById('ph2');
+  ph2.addEventListener('blur', () => { if (ph2.value.startsWith('+')) { ph2.value = national(ph2.value); fire(ph2); } });
+</script>

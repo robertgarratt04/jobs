@@ -1,0 +1,13 @@
+<!doctype html><title>Apply: Data Intern at Example Co</title>
+<h1>Your details</h1>
+<div id="cookie-banner" role="dialog" aria-label="Cookie consent">
+  <p>We use cookies to improve your experience.</p>
+  <label><input type="checkbox" id="analytics"> Analytics cookies</label>
+  <button id="acc">Accept all</button> <button id="rej">Reject all</button>
+</div>
+<form onsubmit="window.__submitted = true; return false"><label>First name <input id="fn" name="first_name"></label></form>
+<script>
+  const banner = document.getElementById('cookie-banner');
+  document.getElementById('acc').onclick = () => { window.__cookie = 'accepted'; banner.remove(); };
+  document.getElementById('rej').onclick = () => { window.__cookie = 'rejected'; banner.remove(); };
+</script>

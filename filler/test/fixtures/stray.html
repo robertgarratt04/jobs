@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>Apply: contact</title>
+<!-- A site script that adds a stray character to what was typed (live run: "…@example.test<"). Invented data. -->
+<form onsubmit="window.__submitted = true; return false">
+  <p><label for="a">Email *</label><input id="a" type="email" required></p>
+  <p><label for="b">City *</label><input id="b" required></p>
+</form>
+<script>
+  const once = document.getElementById('a'); let done = false;
+  once.addEventListener('input', () => setTimeout(() => { if (!done && once.value) { done = true; once.value += '<'; } }, 0));
+  const always = document.getElementById('b');
+  always.addEventListener('input', () => setTimeout(() => { if (always.value && !always.value.endsWith('<')) always.value += '<'; }, 0));
+</script>

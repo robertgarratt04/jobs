@@ -1,0 +1,76 @@
+<!doctype html><meta charset="utf-8"><title>Apply | Example Co Careers</title>
+<!-- Built like a Workday application (*.myworkdayjobs.com): data-automation-id on controls and their
+     formField-… wrappers, button dropdowns with a detached listbox, searchable "prompt" inputs
+     (data-uxi-widget-type=selectinput) that show the choice as a pill, steps that change without a
+     page load. Invented data. -->
+<style>body{font:14px system-ui;max-width:700px;margin:20px auto}[data-automation-id^=formField]{margin:12px 0}label,legend{display:block;font-weight:600}
+input[type=text]{width:100%;padding:6px}[role=listbox]{border:1px solid #999;background:#fff;position:absolute;z-index:9;min-width:240px;padding:0;margin:0}
+[role=option]{list-style:none;padding:4px 8px;cursor:pointer}[data-automation-id=selectedItem]{display:inline-block;background:#e8eefc;padding:2px 6px;margin:2px}</style>
+<div data-automation-id="applyFlowPage">
+  <h2 data-automation-id="pageHeader" id="hdr">My Information</h2>
+  <div id="step"></div>
+  <div data-automation-id="pageFooter">
+    <button type="button" data-automation-id="bottom-navigation-next-button" id="next">Save and Continue</button>
+  </div>
+</div>
+<script>
+const LISTS = {
+  source: ['Company Website', 'Job Board', 'LinkedIn', 'Referral'],
+  country: ['Germany', 'France', 'Italy', 'United States of America'],
+  school: q => ['University of Lyon', 'Université de Lyon 2', 'University of Leeds', 'Lyon Business School'].filter(s => s.toLowerCase().includes(q.toLowerCase())),
+  degree: ['Bachelors', 'Masters', 'MBA', 'PhD', 'High School Diploma'],
+  fieldOfStudy: q => ['Accounting', 'Business Administration', 'Computer Science', 'Engineering', 'Statistics', 'Other'].filter(s => s.toLowerCase().includes(q.toLowerCase())),
+};
+const prompt = (key, label, req = true) => `<div data-automation-id="formField-${key}"><label for="${key}--${key}">${label}${req ? '*' : ''}</label>
+  <div data-automation-id="multiSelectContainer"><div class="pills"></div>
+    <input id="${key}--${key}" data-automation-id="searchBox" data-uxi-widget-type="selectinput" data-list="${key}" type="text" placeholder="Search" ${req ? 'aria-required="true"' : ''}></div></div>`;
+const dropdown = (key, label) => `<div data-automation-id="formField-${key}"><label for="${key}--${key}">${label}*</label>
+  <button type="button" aria-haspopup="listbox" data-automation-id="${key}Dropdown" id="${key}--${key}" data-list="${key}" aria-required="true">Select One</button></div>`;
+const text = (aid, wrap, label, req) => `<div data-automation-id="formField-${wrap}"><label for="${aid}">${label}${req ? '*' : ''}</label><input type="text" id="${aid}" data-automation-id="${aid}"${req ? ' aria-required="true"' : ''}></div>`;
+const STEPS = {
+  info: () => `${prompt('source', 'How Did You Hear About Us?')}
+    <fieldset data-automation-id="formField-previousWorker"><legend>Have you previously worked for Example Co?*</legend>
+      <label><input type="radio" name="previousWorker" value="true"> Yes</label><label><input type="radio" name="previousWorker" value="false"> No</label></fieldset>
+    ${dropdown('country', 'Country')}
+    ${text('legalNameSection_firstName', 'legalName--firstName', 'Given Name(s)', true)}
+    ${text('legalNameSection_lastName', 'legalName--lastName', 'Family Name', true)}
+    ${text('email', 'email', 'Email Address', true)}
+    ${text('phone-number', 'phoneNumber', 'Phone Number', true)}`,
+  experience: () => `<div data-automation-id="educationSection"><h3>Education 1</h3>
+    ${prompt('school', 'School or University')}
+    ${dropdown('degree', 'Degree')}
+    ${prompt('fieldOfStudy', 'Field of Study', false)}
+    <div data-automation-id="formField-gradeAverage"><label for="gpa">Overall Result (GPA)</label><input type="text" id="gpa" data-automation-id="gpa"></div>
+    <div data-automation-id="formField-firstYearAttended"><label id="from-l">From</label><input type="text" role="spinbutton" aria-label="Year" aria-labelledby="from-l" data-automation-id="dateSectionYear-input" id="from-year" inputmode="numeric"></div>
+    <div data-automation-id="formField-lastYearAttended"><label id="to-l">To (Actual or Expected)</label><input type="text" role="spinbutton" aria-label="Year" aria-labelledby="to-l" data-automation-id="dateSectionYear-input" id="to-year" inputmode="numeric"></div>
+  </div>`,
+};
+function show(name) { document.getElementById('hdr').textContent = name === 'info' ? 'My Information' : 'My Experience'; document.getElementById('step').innerHTML = STEPS[name](); }
+show('info');
+document.getElementById('next').onclick = () => { history.pushState({}, '', location.pathname + '#experience'); show('experience'); };
+
+let open = null;
+function closeList() { open?.list.remove(); open = null; }
+function openList(ctl, q) {
+  closeList();
+  const src = LISTS[ctl.dataset.list], items = typeof src === 'function' ? (q ? src(q) : []) : src.filter(o => o.toLowerCase().includes((q || '').toLowerCase()));
+  const list = document.createElement('ul'); list.setAttribute('role', 'listbox'); list.dataset.automationId = 'activeListContainer';
+  items.forEach(o => { const li = document.createElement('li'); li.setAttribute('role', 'option'); li.dataset.automationId = ctl.tagName === 'INPUT' ? 'promptOption' : 'menuItem'; li.textContent = o; list.appendChild(li); });
+  const r = ctl.getBoundingClientRect(); list.style.left = r.left + scrollX + 'px'; list.style.top = r.bottom + scrollY + 'px';
+  document.body.appendChild(list); open = { ctl, list };
+  ctl.setAttribute('aria-expanded', 'true');
+}
+document.addEventListener('click', e => {
+  const opt = e.target.closest('[role=option]');
+  if (opt && open) {
+    const ctl = open.ctl;
+    if (ctl.tagName === 'BUTTON') ctl.textContent = opt.textContent;
+    else { ctl.closest('[data-automation-id=multiSelectContainer]').querySelector('.pills').innerHTML = `<div data-automation-id="selectedItem">${opt.textContent}</div>`; ctl.value = ''; }
+    closeList(); return;
+  }
+  const b = e.target.closest('button[data-list]'); if (b) { openList(b); return; }
+  if (open && !e.target.closest('[role=listbox]') && e.target !== open.ctl) closeList();
+});
+document.addEventListener('input', e => { if (e.target.dataset.list) openList(e.target, e.target.value); });
+document.addEventListener('keydown', e => { if (e.target.dataset?.list && e.key === 'ArrowDown') openList(e.target, e.target.value); if (e.key === 'Escape') closeList(); });
+</script>

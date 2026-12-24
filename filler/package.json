@@ -1,0 +1,19 @@
+{
+  "name": "jobs-filler",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fills internship application forms from the JOBS app's application.json and stops before Submit.",
+  "type": "module",
+  "main": "src/fill.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "fuzzball": "^2.2.6",
+    "libphonenumber-js": "^1.13.17",
+    "playwright": "^1.65.2"
+  }
+}

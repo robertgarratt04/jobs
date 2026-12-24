@@ -1,0 +1,8 @@
+.profile/
+node_modules/
+.last-job
+fill-report.json
+unanswered.json
+test/.tmp/
+# Raw live snapshots can hold the user's data: fixtures are built from them by hand
+test/fixtures/live/

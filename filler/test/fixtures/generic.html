@@ -1,0 +1,53 @@
+<!doctype html><title>Apply: Data Intern at Example Co</title>
+<header role="search"><input name="q" placeholder="Search jobs"></header>
+<h1>Data Intern: your application</h1>
+<form id="f" onsubmit="window.__submitted = true; return false">
+  <input type="hidden" name="authenticity_token" value="SECRET-TOKEN-123">
+  <input type="hidden" name="job_id" value="991">
+
+  <p><label for="fn">First name *</label><input id="fn" name="first_name" required></p>
+  <p><label>Last name <input id="ln" name="last_name" value="Jordan Moreau"></label></p>
+  <p><input id="em" type="email" aria-label="Email address"></p>
+  <p><span id="ph-l">Mobile phone</span><input id="ph" type="tel" aria-labelledby="ph-l"></p>
+  <p><label for="mn">Middle name</label><input id="mn" name="middle_name"></p>
+  <p><label for="ec">Emergency contact phone</label><input id="ec" name="emergency_phone"></p>
+  <p><label for="city">City</label><input id="city" name="city" value="Paris"></p>
+  <p><label for="sd">Earliest start date</label><input id="sd" type="date" name="start"></p>
+  <p><label for="hear">How did you hear about us?</label><input id="hear" name="source"></p>
+  <p><label for="sal">Salary expectations</label><input id="sal" name="salary"></p>
+  <p><label for="np">Notice period</label><input id="np" name="notice"></p>
+
+  <p><label for="visa">Do you require visa sponsorship?</label>
+    <select id="visa" name="visa"><option value="">Please select</option><option value="y">Yes, I will require sponsorship</option><option value="n">No, I will not now or in the future require sponsorship</option></select></p>
+  <p><label for="country">Country of residence</label>
+    <select id="country" name="country"><option value="">Select…</option><option>Belgium</option><option>France</option><option>Germany</option><option>United States</option></select></p>
+  <p><label for="gender">Gender</label>
+    <select id="gender" name="gender"><option value="">Select…</option><option>Female</option><option>Male</option><option>Prefer not to say</option></select></p>
+
+  <fieldset><legend>Are you legally authorised to work in the EU?</legend>
+    <label><input type="radio" name="auth" value="1"> Yes</label> <label><input type="radio" name="auth" value="0"> No</label></fieldset>
+  <div class="q"><div class="qtext">Do you NOT require any work permit to work here?</div>
+    <div><label><input type="radio" name="permit" value="1"> Yes</label> <label><input type="radio" name="permit" value="0"> No</label></div></div>
+
+  <p><span id="deg-l">Highest degree</span>
+    <button type="button" id="deg" role="combobox" aria-labelledby="deg-l deg" aria-controls="deg-list" aria-expanded="false">Select…</button>
+    <ul role="listbox" id="deg-list" hidden><li role="option">Bachelor's</li><li role="option">Master's</li><li role="option">PhD</li></ul></p>
+
+  <p><label for="why">Why Example Co?</label><textarea id="why" name="why"></textarea></p>
+  <p><label for="chal">Tell us about a challenge you overcame</label><textarea id="chal" name="challenge"></textarea></p>
+
+  <p><label><input type="checkbox" id="alerts" checked> Send me job alerts and marketing emails</label></p>
+  <p><label><input type="checkbox" id="gdpr"> I consent to Example Co processing my personal data for recruitment purposes</label></p>
+  <p><label><input type="checkbox" id="share"> I agree to share my profile with partner companies</label></p>
+  <p><label><input type="checkbox" id="accurate"> I confirm the information I provided is accurate and complete</label></p>
+
+  <button type="button" id="next">Next</button>
+  <button type="submit" id="submit">Submit application</button>
+</form>
+<script>
+  const deg = document.getElementById('deg'), list = document.getElementById('deg-list');
+  deg.onclick = () => { list.hidden = !list.hidden; deg.setAttribute('aria-expanded', String(!list.hidden)); };
+  list.onclick = e => { const o = e.target.closest('[role=option]'); if (!o) return; deg.textContent = o.textContent; list.hidden = true; };
+  window.__clicks = [];
+  document.addEventListener('click', e => { if (e.target.id) window.__clicks.push(e.target.id); });
+</script>

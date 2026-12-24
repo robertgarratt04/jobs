@@ -1,0 +1,17 @@
+.DS_Store
+node_modules/
+.impeccable/hook.cache.json
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/review/
+.env*
+
+# Auto-fill tool: browser logins, last job, reports with personal answers
+filler/.profile/
+filler/.last-job
+filler/config.json
+filler/test/.tmp/
+filler/test/fixtures/live/
+application.json
+fill-report.json
+unanswered.json

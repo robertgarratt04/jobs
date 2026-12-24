@@ -1,0 +1,18 @@
+<!doctype html><title>Apply: your CV</title>
+<h1>Your CV</h1>
+<form id="f" onsubmit="window.__submitted = true; return false">
+  <p><label for="fn">First name *</label><input id="fn" name="first_name" required></p>
+  <!-- An "Upload" button that opens a menu, which reveals the real (hidden) file input. -->
+  <div><span>Resume *</span> <button type="button" id="cv-btn">Upload resume</button></div>
+  <div id="cv-menu" hidden><p>Choose a source</p><input type="file" id="cv-file" name="resume_upload"><span id="cv-name"></span></div>
+  <!-- An "Upload" button that does nothing the tool can use (opens nothing). -->
+  <div><span>Cover letter *</span> <button type="button" id="cl-btn">Upload cover letter</button></div>
+  <p><label for="em">Email *</label><input id="em" type="email" required></p>
+  <button type="submit">Submit application</button>
+</form>
+<script>
+  document.getElementById('cv-btn').onclick = () => { document.getElementById('cv-menu').hidden = false; };
+  const i = document.getElementById('cv-file');
+  i.addEventListener('change', () => { document.getElementById('cv-name').textContent = i.files[0].name; });
+  document.getElementById('cl-btn').onclick = () => { window.__clOpened = true; };
+</script>

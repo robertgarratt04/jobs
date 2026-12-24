@@ -1,0 +1,54 @@
+<!doctype html><meta charset="utf-8"><title>Apply | Acme Careers</title>
+<!-- Invented page (not from a live site): "Upload a CV" / "Attach a Cover Letter" tiles whose + opens a
+     source menu (LinkedIn, device, Dropbox), a résumé-parsing offer after the CV is attached, and "Confirm
+     Email Address". The real SuccessFactors page is sf-apply.html. Invented data. -->
+<style>body{font:14px system-ui;max-width:720px;margin:20px auto}.tile{border:1px solid #bbb;padding:12px;margin:10px 0;position:relative}
+.menu{position:absolute;right:8px;top:40px;background:#fff;border:1px solid #999;padding:4px;z-index:3}.menu [role=menuitem]{display:block;padding:4px 8px;cursor:pointer}
+[role=dialog]{position:fixed;top:30%;left:30%;background:#fff;border:2px solid #333;padding:16px;z-index:9}label{display:block;font-weight:600;margin-top:10px}</style>
+<h1>Data Intern – Milan</h1>
+<form id="f" onsubmit="window.__submitted = true; return false">
+  <h2>Resume / CV and Cover Letter</h2>
+  <div class="tile" data-tile="cv"><span class="t">Upload a CV</span> <span class="fname"></span>
+    <button type="button" class="add" aria-label="Upload a CV">+</button></div>
+  <div class="tile" data-tile="cl"><span class="t">Attach a Cover Letter</span> <span class="fname"></span>
+    <button type="button" class="add" aria-label="Attach a Cover Letter">+</button></div>
+  <h2>Personal Information</h2>
+  <label for="fn">First Name *</label><input id="fn" name="firstName">
+  <label for="ln">Last Name *</label><input id="ln" name="lastName">
+  <label for="em">Email Address *</label><input id="em" name="contactEmail" type="email">
+  <label for="em2">Confirm Email Address *</label><input id="em2" name="contactEmail2" type="email">
+  <h2>Education</h2>
+  <div class="education">
+    <label for="school">School</label><input id="school" name="school">
+    <label for="gradyear">Graduation Year</label><input id="gradyear" name="gradYear" type="number">
+  </div>
+  <h2>Questions</h2>
+  <label for="q1">Are you legally authorised to work in the European Union? *</label>
+  <select id="q1" name="q1"><option value="">Please select</option><option>Yes</option><option>No</option></select>
+  <button type="submit">Submit</button>
+</form>
+<script>
+window.__parsed = false; window.__declined = false;
+document.querySelectorAll('.tile .add').forEach(btn => btn.onclick = () => {
+  const tile = btn.closest('.tile'); tile.querySelector('.menu')?.remove();
+  const m = document.createElement('div'); m.className = 'menu'; m.setAttribute('role', 'menu');
+  m.innerHTML = '<span role="menuitem">Import from LinkedIn</span><span role="menuitem">Upload from my device</span><span role="menuitem">Dropbox</span>';
+  tile.appendChild(m);
+  m.querySelector('[role=menuitem]:nth-child(2)').onclick = () => {
+    m.remove();
+    const inp = document.createElement('input'); inp.type = 'file'; inp.style.display = 'none';
+    inp.onchange = () => {
+      tile.querySelector('.fname').textContent = inp.files[0].name;
+      if (tile.dataset.tile === 'cv') setTimeout(offerParse, 300);
+    };
+    document.body.appendChild(inp); inp.click();
+  };
+});
+function offerParse() {
+  const d = document.createElement('div'); d.setAttribute('role', 'dialog');
+  d.innerHTML = '<p>Would you like to parse your resume to auto-fill your profile? Parsing replaces the information you entered.</p><button type="button" id="parse">Parse Resume</button> <button type="button" id="noparse">No, thanks</button>';
+  document.body.appendChild(d);
+  d.querySelector('#parse').onclick = () => { window.__parsed = true; document.getElementById('fn').value = 'PARSED'; d.remove(); };
+  d.querySelector('#noparse').onclick = () => { window.__declined = true; d.remove(); };
+}
+</script>

@@ -1,0 +1,10 @@
+<!doctype html><title>Apply: Data Intern at Example Co</title>
+<h1>Your details</h1>
+<div id="cmp-host"></div>
+<form onsubmit="window.__submitted = true; return false"><label>First name <input id="fn" name="first_name"></label></form>
+<script>
+  const root = document.getElementById('cmp-host').attachShadow({ mode: 'open' });
+  root.innerHTML = '<div class="banner"><p>This site uses cookies.</p><button id="ok">Accept cookies</button> <button id="no">Decline optional cookies</button></div>';
+  root.getElementById('ok').onclick = () => { window.__cookie = 'accepted'; root.innerHTML = ''; };
+  root.getElementById('no').onclick = () => { window.__cookie = 'rejected'; root.innerHTML = ''; };
+</script>

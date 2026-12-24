@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>Apply</title>
+<!-- Upload wording with a widget the tool doesn't recognise (a div with a click handler), plus an email
+     and phone in the page text to check the live snapshot masks them. Invented data. -->
+<form onsubmit="window.__submitted = true; return false">
+  <h2>Upload a CV</h2><div class="tile" tabindex="0" onclick="window.__tile = true">+</div>
+  <p>Questions? Write to recruiting.team@example.test or call +39 02 1234 5678.</p>
+  <p>Your saved profile: Alex Moreau, University of Lyon, Lyon. Last upload: Test_Person_CV_Acme.pdf</p>
+  <iframe src="/upload-words-script.js" style="width:10px;height:10px"></iframe>
+  <p><label for="fn">First name *</label><input id="fn" required></p>
+</form>

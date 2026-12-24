@@ -1,0 +1,617 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T08:53:47+00:00",
+  "title": "Design System: JOBS",
+  "extensions": {
+    "colorMeta": {
+      "panel-ground": {
+        "role": "neutral",
+        "displayName": "Panel Ground",
+        "canonical": "var(--bg) = light-dark(#e6e8eb,#0e1013)",
+        "tonalRamp": [
+          "oklch(15% 0.004 250)",
+          "oklch(25% 0.008 250)",
+          "oklch(35% 0.008 250)",
+          "oklch(48% 0.008 250)",
+          "oklch(60% 0.008 250)",
+          "oklch(72% 0.008 250)",
+          "oklch(84% 0.008 250)",
+          "oklch(95% 0.004 250)"
+        ]
+      },
+      "panel-ground-night": {
+        "role": "neutral",
+        "displayName": "Panel Ground (night)",
+        "canonical": "var(--bg) = light-dark(#e6e8eb,#0e1013)",
+        "tonalRamp": [
+          "oklch(15% 0.004 250)",
+          "oklch(25% 0.008 250)",
+          "oklch(35% 0.008 250)",
+          "oklch(48% 0.008 250)",
+          "oklch(60% 0.008 250)",
+          "oklch(72% 0.008 250)",
+          "oklch(84% 0.008 250)",
+          "oklch(95% 0.004 250)"
+        ]
+      },
+      "pass-stock": {
+        "role": "neutral",
+        "displayName": "Pass Stock",
+        "canonical": "var(--card) = light-dark(#fff,#171a1f)",
+        "tonalRamp": [
+          "oklch(15% 0.004 250)",
+          "oklch(25% 0.008 250)",
+          "oklch(35% 0.008 250)",
+          "oklch(48% 0.008 250)",
+          "oklch(60% 0.008 250)",
+          "oklch(72% 0.008 250)",
+          "oklch(84% 0.008 250)",
+          "oklch(95% 0.004 250)"
+        ]
+      },
+      "pass-stock-night": {
+        "role": "neutral",
+        "displayName": "Pass Stock (night)",
+        "canonical": "var(--card) = light-dark(#fff,#171a1f)",
+        "tonalRamp": [
+          "oklch(15% 0.004 250)",
+          "oklch(25% 0.008 250)",
+          "oklch(35% 0.008 250)",
+          "oklch(48% 0.008 250)",
+          "oklch(60% 0.008 250)",
+          "oklch(72% 0.008 250)",
+          "oklch(84% 0.008 250)",
+          "oklch(95% 0.004 250)"
+        ]
+      },
+      "soft-fill": {
+        "role": "neutral",
+        "displayName": "Soft Fill",
+        "canonical": "var(--soft) = light-dark(#f1f2f4,#1e2228)",
+        "tonalRamp": [
+          "oklch(15% 0.004 250)",
+          "oklch(25% 0.008 250)",
+          "oklch(35% 0.008 250)",
+          "oklch(48% 0.008 250)",
+          "oklch(60% 0.008 250)",
+          "oklch(72% 0.008 250)",
+          "oklch(84% 0.008 250)",
+          "oklch(95% 0.004 250)"
+        ]
+      },
+      "soft-fill-night": {
+        "role": "neutral",
+        "displayName": "Soft Fill (night)",
+        "canonical": "var(--soft) = light-dark(#f1f2f4,#1e2228)",
+        "tonalRamp": [
+          "oklch(15% 0.004 250)",
+          "oklch(25% 0.008 250)",
+          "oklch(35% 0.008 250)",
+          "oklch(48% 0.008 250)",
+          "oklch(60% 0.008 250)",
+          "oklch(72% 0.008 250)",
+          "oklch(84% 0.008 250)",
+          "oklch(95% 0.004 250)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "var(--ink) = light-dark(#121212,#ebebe8)",
+        "tonalRamp": [
+          "oklch(15% 0.002 100)",
+          "oklch(25% 0.004 100)",
+          "oklch(35% 0.004 100)",
+          "oklch(48% 0.004 100)",
+          "oklch(60% 0.004 100)",
+          "oklch(72% 0.004 100)",
+          "oklch(84% 0.004 100)",
+          "oklch(95% 0.002 100)"
+        ]
+      },
+      "ink-night": {
+        "role": "neutral",
+        "displayName": "Ink (night)",
+        "canonical": "var(--ink) = light-dark(#121212,#ebebe8)",
+        "tonalRamp": [
+          "oklch(15% 0.002 100)",
+          "oklch(25% 0.004 100)",
+          "oklch(35% 0.004 100)",
+          "oklch(48% 0.004 100)",
+          "oklch(60% 0.004 100)",
+          "oklch(72% 0.004 100)",
+          "oklch(84% 0.004 100)",
+          "oklch(95% 0.002 100)"
+        ]
+      },
+      "steel": {
+        "role": "neutral",
+        "displayName": "Steel",
+        "canonical": "var(--mut) = light-dark(#5b6169,#9da1a8)",
+        "tonalRamp": [
+          "oklch(15% 0.004 250)",
+          "oklch(25% 0.008 250)",
+          "oklch(35% 0.008 250)",
+          "oklch(48% 0.008 250)",
+          "oklch(60% 0.008 250)",
+          "oklch(72% 0.008 250)",
+          "oklch(84% 0.008 250)",
+          "oklch(95% 0.004 250)"
+        ]
+      },
+      "steel-night": {
+        "role": "neutral",
+        "displayName": "Steel (night)",
+        "canonical": "var(--mut) = light-dark(#5b6169,#9da1a8)",
+        "tonalRamp": [
+          "oklch(15% 0.004 250)",
+          "oklch(25% 0.008 250)",
+          "oklch(35% 0.008 250)",
+          "oklch(48% 0.008 250)",
+          "oklch(60% 0.008 250)",
+          "oklch(72% 0.008 250)",
+          "oklch(84% 0.008 250)",
+          "oklch(95% 0.004 250)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "var(--line) = light-dark(#d3d7dc,#2a2f37)",
+        "tonalRamp": [
+          "oklch(15% 0.004 250)",
+          "oklch(25% 0.008 250)",
+          "oklch(35% 0.008 250)",
+          "oklch(48% 0.008 250)",
+          "oklch(60% 0.008 250)",
+          "oklch(72% 0.008 250)",
+          "oklch(84% 0.008 250)",
+          "oklch(95% 0.004 250)"
+        ]
+      },
+      "rule-night": {
+        "role": "neutral",
+        "displayName": "Rule (night)",
+        "canonical": "var(--line) = light-dark(#d3d7dc,#2a2f37)",
+        "tonalRamp": [
+          "oklch(15% 0.004 250)",
+          "oklch(25% 0.008 250)",
+          "oklch(35% 0.008 250)",
+          "oklch(48% 0.008 250)",
+          "oklch(60% 0.008 250)",
+          "oklch(72% 0.008 250)",
+          "oklch(84% 0.008 250)",
+          "oklch(95% 0.004 250)"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Rule Strong",
+        "canonical": "var(--line2) = light-dark(#aeb4bb,#3d434d)",
+        "tonalRamp": [
+          "oklch(15% 0.004 250)",
+          "oklch(25% 0.008 250)",
+          "oklch(35% 0.008 250)",
+          "oklch(48% 0.008 250)",
+          "oklch(60% 0.008 250)",
+          "oklch(72% 0.008 250)",
+          "oklch(84% 0.008 250)",
+          "oklch(95% 0.004 250)"
+        ]
+      },
+      "rule-strong-night": {
+        "role": "neutral",
+        "displayName": "Rule Strong (night)",
+        "canonical": "var(--line2) = light-dark(#aeb4bb,#3d434d)",
+        "tonalRamp": [
+          "oklch(15% 0.004 250)",
+          "oklch(25% 0.008 250)",
+          "oklch(35% 0.008 250)",
+          "oklch(48% 0.008 250)",
+          "oklch(60% 0.008 250)",
+          "oklch(72% 0.008 250)",
+          "oklch(84% 0.008 250)",
+          "oklch(95% 0.004 250)"
+        ]
+      },
+      "amber-text": {
+        "role": "primary",
+        "displayName": "Amber Text",
+        "canonical": "var(--warn) = light-dark(#7a5000,#ffc54d)",
+        "tonalRamp": [
+          "oklch(15% 0.068 75)",
+          "oklch(25% 0.150 75)",
+          "oklch(35% 0.150 75)",
+          "oklch(48% 0.150 75)",
+          "oklch(60% 0.150 75)",
+          "oklch(72% 0.150 75)",
+          "oklch(84% 0.150 75)",
+          "oklch(95% 0.068 75)"
+        ]
+      },
+      "amber-text-night": {
+        "role": "primary",
+        "displayName": "Amber Text (night)",
+        "canonical": "var(--warn) = light-dark(#7a5000,#ffc54d)",
+        "tonalRamp": [
+          "oklch(15% 0.068 75)",
+          "oklch(25% 0.150 75)",
+          "oklch(35% 0.150 75)",
+          "oklch(48% 0.150 75)",
+          "oklch(60% 0.150 75)",
+          "oklch(72% 0.150 75)",
+          "oklch(84% 0.150 75)",
+          "oklch(95% 0.068 75)"
+        ]
+      },
+      "cleared-green": {
+        "role": "secondary",
+        "displayName": "Cleared Green",
+        "canonical": "var(--ok) = light-dark(#1d6b3a,#5ccb88)",
+        "tonalRamp": [
+          "oklch(15% 0.059 150)",
+          "oklch(25% 0.130 150)",
+          "oklch(35% 0.130 150)",
+          "oklch(48% 0.130 150)",
+          "oklch(60% 0.130 150)",
+          "oklch(72% 0.130 150)",
+          "oklch(84% 0.130 150)",
+          "oklch(95% 0.059 150)"
+        ]
+      },
+      "cleared-green-night": {
+        "role": "secondary",
+        "displayName": "Cleared Green (night)",
+        "canonical": "var(--ok) = light-dark(#1d6b3a,#5ccb88)",
+        "tonalRamp": [
+          "oklch(15% 0.059 150)",
+          "oklch(25% 0.130 150)",
+          "oklch(35% 0.130 150)",
+          "oklch(48% 0.130 150)",
+          "oklch(60% 0.130 150)",
+          "oklch(72% 0.130 150)",
+          "oklch(84% 0.130 150)",
+          "oklch(95% 0.059 150)"
+        ]
+      },
+      "fault-red": {
+        "role": "tertiary",
+        "displayName": "Fault Red",
+        "canonical": "var(--red) = light-dark(#b3261e,#ff7d71)",
+        "tonalRamp": [
+          "oklch(15% 0.081 28)",
+          "oklch(25% 0.180 28)",
+          "oklch(35% 0.180 28)",
+          "oklch(48% 0.180 28)",
+          "oklch(60% 0.180 28)",
+          "oklch(72% 0.180 28)",
+          "oklch(84% 0.180 28)",
+          "oklch(95% 0.081 28)"
+        ]
+      },
+      "fault-red-night": {
+        "role": "tertiary",
+        "displayName": "Fault Red (night)",
+        "canonical": "var(--red) = light-dark(#b3261e,#ff7d71)",
+        "tonalRamp": [
+          "oklch(15% 0.081 28)",
+          "oklch(25% 0.180 28)",
+          "oklch(35% 0.180 28)",
+          "oklch(48% 0.180 28)",
+          "oklch(60% 0.180 28)",
+          "oklch(72% 0.180 28)",
+          "oklch(84% 0.180 28)",
+          "oklch(95% 0.081 28)"
+        ]
+      },
+      "gate-amber": {
+        "role": "primary",
+        "displayName": "Gate Amber",
+        "canonical": "var(--amber) = #ffb000",
+        "tonalRamp": [
+          "oklch(15% 0.077 75)",
+          "oklch(25% 0.170 75)",
+          "oklch(35% 0.170 75)",
+          "oklch(48% 0.170 75)",
+          "oklch(60% 0.170 75)",
+          "oklch(72% 0.170 75)",
+          "oklch(84% 0.170 75)",
+          "oklch(95% 0.077 75)"
+        ]
+      },
+      "on-amber": {
+        "role": "neutral",
+        "displayName": "On-Amber Ink",
+        "canonical": "var(--on-amber) = #121212",
+        "tonalRamp": [
+          "oklch(15% 0.002 100)",
+          "oklch(25% 0.004 100)",
+          "oklch(35% 0.004 100)",
+          "oklch(48% 0.004 100)",
+          "oklch(60% 0.004 100)",
+          "oklch(72% 0.004 100)",
+          "oklch(84% 0.004 100)",
+          "oklch(95% 0.002 100)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Company name in the pass's first segment."
+      },
+      "display-compact": {
+        "displayName": "Display Compact",
+        "purpose": "Pass company name at 600px and below."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings inside boxes."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The job card fit line (17px, max 75ch)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose and field values."
+      },
+      "body-compact": {
+        "displayName": "Body Compact",
+        "purpose": "Working UI size: buttons, table cells, step summaries, busy lines, warning/ok boxes, output wells, toast."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Secondary detail: small buttons, .small notes, rail ticket sub-lines, bar rows, phone tables."
+      },
+      "mono-small": {
+        "displayName": "Mono Small",
+        "purpose": "Step numbers, step-body section heads, connection line, keyword chips."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Stamped data: labels, codes, dates, counts, states. Uppercase where labelling."
+      },
+      "gate": {
+        "displayName": "Gate",
+        "purpose": "The pass deadline only."
+      },
+      "score": {
+        "displayName": "Score",
+        "purpose": "Score numerals, coloured by band (green high, amber-text mid, red low)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "pass-lift",
+        "value": "0 1px 2px rgb(0 0 0/.04), 0 10px 28px -16px rgb(0 0 0/.18)",
+        "purpose": "The boarding pass only."
+      },
+      {
+        "name": "toast-float",
+        "value": "0 6px 24px -8px rgb(0 0 0/.35)",
+        "purpose": "The toast only."
+      },
+      {
+        "name": "selection-ring",
+        "value": "0 0 0 1px var(--ink)",
+        "purpose": "Thickens the selected rail ticket border; a border, not elevation."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-fade",
+        "value": "150ms (default ease) on color, border-color, background-color",
+        "purpose": "Hover and state changes on buttons, fields, tabs, tickets, step rows."
+      },
+      {
+        "name": "chevron-turn",
+        "value": "transform 200ms cubic-bezier(.2,.8,.2,1)",
+        "purpose": "Step chevron rotates 180deg when open."
+      },
+      {
+        "name": "press",
+        "value": "translateY(1px)",
+        "purpose": "Button active state."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition:none; animation:none",
+        "purpose": "All motion removed under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "board-rows",
+        "value": "860px",
+        "note": "gate board and tracker rows are one line above, two lines at and below"
+      },
+      {
+        "name": "inbox-table",
+        "value": "1101px",
+        "note": "inbox board is a table at and above; Answers document grid is two columns at and above"
+      },
+      {
+        "name": "compact",
+        "value": "860px",
+        "note": "Apply split and inbox detail stack below"
+      },
+      {
+        "name": "phone",
+        "value": "600px",
+        "note": "stacked label-value tables: cells indent 7.5rem, label 7rem wide at -7.5rem"
+      },
+      {
+        "name": "min-supported",
+        "value": "360px"
+      }
+    ],
+    "theming": {
+      "mechanism": "light-dark() custom properties on :root; color-scheme light dark, forced by :root[data-theme=light|dark]. No in-page switch; the viewer sets data-theme or leaves it unset.",
+      "fonts": "Google Fonts: Martian Mono wdth 75..112.5 wght 400..700; Public Sans wght 400..800."
+    },
+    "exceptions": [
+      {
+        "name": "CV preview (.cvp)",
+        "description": "Mirrors the printed CV: #000 on #fff, Helvetica Neue 10.2pt body, Georgia 11pt uppercase heads over a 1.3pt black rule. Outside the system: no tokens, no theming, not to be restyled. Scrolls horizontally inside document boxes and step bodies (overflow-x:auto) instead of widening the page."
+      },
+      {
+        "name": "CV preview black",
+        "description": "#000 is used only inside the CV preview. It is not an ink token."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink-filled action; one per step or action group.",
+      "html": "<button class=\"ds-btn-pri\">Copy hand-off for Claude</button>",
+      "css": ".ds-btn-pri{font:600 14px/1.2 var(--sans,'Public Sans',sans-serif);min-height:38px;padding:8px 14px;border:1px solid var(--ink);background:var(--ink);color:var(--card);border-radius:4px;cursor:pointer;transition:background-color .15s}.ds-btn-pri:hover{background:color-mix(in srgb,var(--ink) 82%,var(--card))}.ds-btn-pri:active{transform:translateY(1px)}.ds-btn-pri:focus-visible{outline:2px solid var(--ink);outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Stock button with a strong rule border; hover turns the border ink.",
+      "html": "<button class=\"ds-btn\">Mark as applied</button>",
+      "css": ".ds-btn{font:600 14px/1.2 var(--sans,'Public Sans',sans-serif);min-height:38px;padding:8px 14px;border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:4px;cursor:pointer;transition:border-color .15s}.ds-btn:hover{border-color:var(--ink)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}"
+    },
+    {
+      "name": "Labeled Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Mono label above a stock field; focus turns the border ink.",
+      "html": "<label class=\"ds-lab\">Company<input class=\"ds-in\" value=\"Lumen Mobility\"></label>",
+      "css": ".ds-lab{display:block;font-family:var(--mono),ui-monospace,monospace;font-stretch:87.5%;font-size:11px;line-height:1.3;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}.ds-in{display:block;margin-top:5px;width:100%;box-sizing:border-box;font:400 16px/1.4 var(--sans,'Public Sans',sans-serif);text-transform:none;letter-spacing:0;color:var(--ink);background:var(--card);border:1px solid var(--line2);border-radius:4px;padding:8px 10px;transition:border-color .15s}.ds-in:hover{border-color:var(--mut)}.ds-in:focus-visible{outline:2px solid var(--ink);outline-offset:0;border-color:var(--ink)}"
+    },
+    {
+      "name": "Needs-You Chip",
+      "kind": "chip",
+      "refersTo": "chip-needs-you",
+      "description": "Amber fill for a step or field that needs the user, or just changed.",
+      "html": "<span class=\"ds-chip\">Needs you</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;font-family:var(--mono),ui-monospace,monospace;font-stretch:87.5%;font-size:10.5px;line-height:1;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:var(--amber,#ffb000);color:var(--on-amber,#121212);padding:4px 6px;border-radius:3px;white-space:nowrap}"
+    },
+    {
+      "name": "Top Bar Tabs",
+      "kind": "nav",
+      "refersTo": "nav-tab",
+      "description": "Four tabs with mono counts; active tab ink with a 2px underline.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Submitted <span class=\"n\">4</span></a><a href=\"#\" class=\"on\">Apply <span class=\"n\">2</span></a><a href=\"#\">Answers</a><a href=\"#\">Research <span class=\"n\">2</span></a></nav>",
+      "css": ".ds-nav{display:flex;gap:2px;background:var(--card);border-bottom:1px solid var(--line);font-family:var(--sans,'Public Sans',sans-serif)}.ds-nav a{display:flex;align-items:center;gap:7px;min-height:54px;padding:0 12px;text-decoration:none;font-weight:600;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s}.ds-nav a:hover{color:var(--ink)}.ds-nav a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}.ds-nav a.on{color:var(--ink);border-bottom-color:var(--ink)}.ds-nav .n{font:600 11px/1 var(--mono,'Martian Mono',monospace);font-stretch:87.5%;padding:3px 5px;border-radius:3px;background:var(--soft);color:var(--mut)}.ds-nav a.on .n{background:var(--ink);color:var(--card)}"
+    },
+    {
+      "name": "Boarding Pass",
+      "kind": "card",
+      "refersTo": "pass",
+      "description": "Signature: offer facts in ruled segments with a perforated, notched progress stub.",
+      "html": "<section class=\"ds-pass\"><div class=\"m\"><div class=\"h\">SEQ 006 &nbsp; LinkedIn</div><div class=\"s\"><div><span class=\"l\">Company</span><b class=\"co\">Lumen Mobility</b></div><div><span class=\"l\">Deadline</span><b class=\"g\">11 Dec</b><span class=\"d\">9 days left</span></div><div><span class=\"l\">Score</span><b class=\"sc\">87</b></div></div></div><div class=\"stub\"><div class=\"h\">Progress 4/5 done</div><ol><li>Card <span class=\"ds-c\">1 red flag</span></li><li>CV <span class=\"ok\">&#10003;</span></li><li class=\"todo\">Form <span>&mdash;</span></li></ol></div></section>",
+      "css": ".ds-pass{display:grid;grid-template-columns:1fr 200px;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 2px rgb(0 0 0/.04),0 10px 28px -16px rgb(0 0 0/.18);color:var(--ink);font-family:var(--sans,'Public Sans',sans-serif)}.ds-pass .m{padding:14px 22px 18px}.ds-pass .h{padding-bottom:10px;border-bottom:1px solid var(--line);font-family:var(--mono),ui-monospace,monospace;font-stretch:87.5%;font-size:11.5px;font-weight:500;color:var(--mut);letter-spacing:.04em}.ds-pass .s{display:grid;grid-template-columns:1.4fr auto auto}.ds-pass .s>div{display:flex;flex-direction:column;gap:5px;padding:12px 16px 0;border-left:1px solid var(--line)}.ds-pass .s>div:first-child{border-left:0;padding-left:0}.ds-pass .l{font-family:var(--mono),ui-monospace,monospace;font-stretch:87.5%;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}.ds-pass .co{font:700 24px/1.12 var(--sans,'Public Sans',sans-serif)}.ds-pass .g{font:700 22px/1.1 var(--mono,'Martian Mono',monospace);font-stretch:75%;text-transform:uppercase;white-space:nowrap}.ds-pass .d{font:500 11px var(--mono,'Martian Mono',monospace);font-stretch:87.5%;color:var(--mut)}.ds-pass .sc{font:700 26px/1 var(--mono,'Martian Mono',monospace);font-stretch:87.5%;color:var(--ok)}.ds-pass .stub{position:relative;border-left:1.5px dashed var(--line2);padding:14px 20px 18px}.ds-pass .stub::before,.ds-pass .stub::after{content:'';position:absolute;left:-9px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}.ds-pass .stub::before{top:-9px;clip-path:inset(50% 0 0 0)}.ds-pass .stub::after{bottom:-9px;clip-path:inset(0 0 50% 0)}.ds-pass ol{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px}.ds-pass li{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono),ui-monospace,monospace;font-stretch:87.5%;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}.ds-pass li.todo{color:var(--mut)}.ds-pass .ok{color:var(--ok)}.ds-pass .ds-c{font-size:10.5px;font-weight:700;background:var(--amber,#ffb000);color:var(--on-amber,#121212);padding:4px 6px;border-radius:3px}"
+    },
+    {
+      "name": "Offer Rail Ticket",
+      "kind": "card",
+      "refersTo": "rail-ticket",
+      "description": "Flat ticket per offer in the 260px rail; selected gets a 2px ink border.",
+      "html": "<a href=\"#\" class=\"ds-tk on\"><span><b>Lumen Mobility</b><span>Strategy &amp; Operations Intern</span><span>Milan, Italy</span></span><span class=\"r\"><span class=\"st\">Tailored</span><span class=\"sc\">87</span></span></a>",
+      "css": ".ds-tk{display:grid;grid-template-columns:1fr auto;gap:10px;width:260px;box-sizing:border-box;padding:11px 12px;background:var(--card);border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink);font-family:var(--sans,'Public Sans',sans-serif);transition:border-color .15s}.ds-tk:hover{border-color:var(--line2)}.ds-tk:focus-visible{outline:2px solid var(--ink);outline-offset:2px}.ds-tk.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}.ds-tk b{display:block;font-weight:700;line-height:1.3}.ds-tk span>span{display:block;font-size:13px;line-height:1.4}.ds-tk .r{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:8px}.ds-tk .st{font-family:var(--mono),ui-monospace,monospace;font-stretch:87.5%;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}.ds-tk .sc{font:700 15px/1 var(--mono,'Martian Mono',monospace);font-stretch:87.5%;color:var(--ok)}"
+    },
+    {
+      "name": "Step Row",
+      "kind": "custom",
+      "refersTo": "step-row",
+      "description": "Collapsible step: mono number, name, state, summary, chevron.",
+      "html": "<details class=\"ds-step\"><summary><span class=\"sn\">05</span><span><b>Application form</b><em>answers, hand-off, submit</em></span><span class=\"ss\">Needs you</span><span class=\"sum\">6 answers &middot; 1 needs you</span></summary><div class=\"b\">Step body</div></details>",
+      "css": ".ds-step{background:var(--card);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-family:var(--sans,'Public Sans',sans-serif)}.ds-step>summary{list-style:none;display:grid;grid-template-columns:28px minmax(120px,220px) 110px 1fr;gap:14px;align-items:center;padding:14px 18px;cursor:pointer;transition:background-color .15s}.ds-step>summary::-webkit-details-marker{display:none}.ds-step>summary:hover{background:var(--soft)}.ds-step>summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}.ds-step .sn{font:600 12px/1 var(--mono,'Martian Mono',monospace);font-stretch:87.5%;color:var(--mut)}.ds-step b{display:block;font-weight:700;line-height:1.3}.ds-step em{display:block;font:normal 400 12.5px/1.4 var(--sans,'Public Sans',sans-serif);color:var(--mut)}.ds-step .ss{justify-self:start;font-family:var(--mono),ui-monospace,monospace;font-stretch:87.5%;font-size:10.5px;line-height:1;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:var(--amber,#ffb000);color:var(--on-amber,#121212);padding:4px 6px;border-radius:3px}.ds-step .sum{font-size:14px;color:var(--mut)}.ds-step .b{padding:2px 18px 22px 60px}"
+    },
+    {
+      "name": "Gate Board",
+      "kind": "card",
+      "refersTo": "gate-board",
+      "description": "Signature: Submitted applications as condensed one-line rows on one flat board, next follow-up first; a click opens a row's details; due rows lit amber.",
+      "html": "<section class=\"ds-gb\"><div class=\"h\"><span>3 applications</span><span>Next follow-up first</span></div><details class=\"r due\"><summary><span class=\"d\"><span class=\"chip\">Due</span>29 Nov</span><span class=\"w\"><b>Hartwell &amp; Co.</b> <span>Product Analytics Intern</span></span><span class=\"s\">Applied</span><span class=\"fs\"><span class=\"on\">CV</span><span>CL</span></span></summary><div class=\"b\">Follow-up, applied, status, posting, files, notes, interview prep</div></details><details class=\"r\"><summary><span class=\"d\">4 Dec</span><span class=\"w\"><b>Lumen Mobility</b> <span>Strategy &amp; Operations Intern</span></span><span class=\"s int\">Interview</span><span class=\"fs\"><span class=\"on\">CV</span><span class=\"on\">CL</span></span></summary><div class=\"b\">Details</div></details></section>",
+      "css": ".ds-gb{background:var(--card);border:1px solid var(--line);border-radius:8px;color:var(--ink);font:400 14px/1.5 var(--sans,'Public Sans',sans-serif)}.ds-gb .h{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;border-bottom:1px solid var(--ink);font-family:var(--mono),ui-monospace,monospace;font-stretch:87.5%;font-size:12px;font-weight:500;color:var(--mut)}.ds-gb .r{border-bottom:1px solid var(--line)}.ds-gb .r:last-child{border-bottom:0}.ds-gb summary{list-style:none;display:grid;grid-template-columns:118px minmax(0,1fr) 104px 60px;gap:14px;align-items:center;min-height:44px;padding:6px 16px;cursor:pointer}.ds-gb summary::-webkit-details-marker{display:none}.ds-gb summary:hover,.ds-gb .r[open]>summary{background:var(--soft)}.ds-gb summary:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}.ds-gb .d{display:flex;align-items:center;gap:6px;font-family:var(--mono),ui-monospace,monospace;font-stretch:87.5%;font-size:13px;font-weight:500}.ds-gb .w{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ds-gb .w b{font-weight:600}.ds-gb .w span{color:var(--mut)}.ds-gb .s,.ds-gb .fs{font-family:var(--mono),ui-monospace,monospace;font-stretch:87.5%;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}.ds-gb .s.int{color:var(--ok)}.ds-gb .fs{display:flex;gap:8px;color:var(--line2)}.ds-gb .fs .on{color:var(--ink)}.ds-gb .chip{font-family:var(--mono),ui-monospace,monospace;font-stretch:87.5%;font-size:10.5px;line-height:1;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:var(--amber,#ffb000);color:var(--on-amber,#121212);padding:4px 6px;border-radius:3px}.ds-gb .r.due>summary{background:light-dark(color-mix(in srgb,var(--amber,#ffb000) 11%,var(--card)),color-mix(in srgb,var(--amber,#ffb000) 6%,var(--card)))}.ds-gb .r.due .d{color:var(--warn);font-weight:700}.ds-gb .b{padding:12px 16px 16px 148px;border-top:1px solid var(--line);color:var(--mut)}"
+    },
+    {
+      "name": "Inbox Board",
+      "kind": "card",
+      "refersTo": "gate-board",
+      "description": "Signature: Research offers on the flat board, highest score first; More opens a soft-fill detail row with bars and a fact strip.",
+      "html": "<section class=\"ds-ib\"><div class=\"h\"><h3>Inbox (2)</h3><span>Highest score first</span><button class=\"b\">Score all 2 unscored</button></div><table><thead><tr><th>Score</th><th>Company</th><th>Deadline</th><th>Why</th><th></th></tr></thead><tbody><tr><td><b class=\"sc\">82</b><span class=\"of\">/100</span></td><td><b>Northwind Freight</b><span class=\"ro\">Operations Analytics Intern</span></td><td><span class=\"dv hot\">8 Dec</span><span class=\"lf\">6 days left</span></td><td class=\"why\">Strong SQL and ops match; Paris office.</td><td><span class=\"act\"><button class=\"b p\">Shortlist</button><button class=\"b\">Skip</button><button class=\"b\" aria-expanded=\"true\">Less</button></span></td></tr><tr class=\"det\"><td colspan=\"5\"><h4>Score breakdown</h4><div class=\"bar\"><span>Skills match</span><i><b style=\"width:80%\"></b></i><span class=\"bv\">32/40</span></div><dl class=\"facts\"><div><dt>Pay</dt><dd>&euro;1,200/month</dd></div><div><dt>Duration</dt><dd>6 months</dd></div><div><dt>Start</dt><dd>Feb 2027</dd></div></dl></td></tr></tbody></table></section>",
+      "css": ".ds-ib{background:var(--card);border:1px solid var(--line);border-radius:8px;color:var(--ink);font:400 14px/1.5 var(--sans,'Public Sans',sans-serif)}.ds-ib .h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:12px 16px;border-bottom:1px solid var(--ink);font-family:var(--mono),ui-monospace,monospace;font-stretch:87.5%;font-size:12px;font-weight:500;color:var(--mut)}.ds-ib h3{font:700 16px/1.3 var(--sans,'Public Sans',sans-serif);color:var(--ink);margin:0 auto 0 0}.ds-ib table{border-collapse:collapse;width:100%}.ds-ib th{text-align:left;font-family:var(--mono),ui-monospace,monospace;font-stretch:87.5%;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);padding:10px 8px;border-bottom:1px solid var(--ink)}.ds-ib td{padding:14px 8px;vertical-align:top;border-bottom:1px solid var(--line)}.ds-ib tr:last-child td{border-bottom:0}.ds-ib td>b{display:block}.ds-ib .sc{display:inline;font:700 15px/1 var(--mono,'Martian Mono',monospace);font-stretch:87.5%;color:var(--ok)}.ds-ib .of{font-family:var(--mono),ui-monospace,monospace;font-stretch:87.5%;font-size:11px;font-weight:500;color:var(--mut);margin-left:1px}.ds-ib .ro{display:block;font-size:13px;color:var(--mut)}.ds-ib .dv{font-family:var(--mono),ui-monospace,monospace;font-stretch:87.5%;font-size:14px;font-weight:600;text-transform:uppercase;white-space:nowrap}.ds-ib .dv.hot{color:var(--warn)}.ds-ib .lf{display:block;font-family:var(--mono),ui-monospace,monospace;font-stretch:87.5%;font-size:11px;font-weight:500;color:var(--mut)}.ds-ib .why{color:var(--mut);max-width:52ch}.ds-ib .act{display:flex;gap:8px;justify-content:flex-end}.ds-ib .b{font:600 13px/1.2 var(--sans,'Public Sans',sans-serif);min-height:34px;padding:6px 12px;border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:4px;cursor:pointer;transition:border-color .15s}.ds-ib .b:hover{border-color:var(--ink)}.ds-ib .b:focus-visible{outline:2px solid var(--ink);outline-offset:2px}.ds-ib .b.p{background:var(--ink);border-color:var(--ink);color:var(--card)}.ds-ib .det td{background:var(--soft)}.ds-ib h4{margin:0 0 10px;font-family:var(--mono),ui-monospace,monospace;font-stretch:87.5%;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}.ds-ib .bar{display:grid;grid-template-columns:130px 1fr 54px;gap:8px;align-items:center;font-size:13px}.ds-ib .bar i{display:block;height:6px;background:var(--soft);border:1px solid var(--line);border-radius:3px;overflow:hidden}.ds-ib .bar i b{display:block;height:100%;background:var(--ink)}.ds-ib .bv{font-family:var(--mono),ui-monospace,monospace;font-stretch:87.5%;font-size:12px;font-weight:500;color:var(--mut);text-align:right}.ds-ib .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;margin:14px 0 0;border:1px solid var(--line);border-radius:4px;background:var(--line);overflow:hidden}.ds-ib .facts div{padding:8px 12px;background:var(--card)}.ds-ib dt{font-family:var(--mono),ui-monospace,monospace;font-stretch:87.5%;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}.ds-ib dd{margin:3px 0 0;font-weight:600}"
+    },
+    {
+      "name": "Document Box",
+      "kind": "card",
+      "refersTo": "doc-box",
+      "description": "Signature: a standing document on Answers, with a ruled head carrying a mono status line, a steel note, the body and an action foot.",
+      "html": "<section class=\"ds-doc hl\"><div class=\"hd\"><h3>Answer sheet</h3><span class=\"meta\">Markdown &middot; 23 lines</span></div><p class=\"note\">Standing answers for application forms (Markdown).</p><textarea rows=\"4\">## Work authorisation\nItalian citizen. No sponsorship needed.</textarea><div class=\"ft\"><button class=\"p\">Save answer sheet</button><span class=\"chip\">Unsaved changes</span></div><div class=\"ph\"><span class=\"none\" aria-hidden=\"true\"></span><input type=\"file\" aria-label=\"Upload a photo\"></div></section>",
+      "css": ".ds-doc{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;color:var(--ink);font:400 15px/1.5 var(--sans,'Public Sans',sans-serif)}.ds-doc.hl{border-color:var(--ink)}.ds-doc .hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--line)}.ds-doc h3{margin:0;font:700 16px/1.3 var(--sans,'Public Sans',sans-serif)}.ds-doc .meta{font-family:var(--mono),ui-monospace,monospace;font-stretch:87.5%;font-size:12px;font-weight:500;line-height:1.3;color:var(--mut)}.ds-doc .note{margin:0 0 10px;font-size:13px;color:var(--mut);max-width:75ch}.ds-doc textarea{display:block;width:100%;box-sizing:border-box;font:400 13px/1.55 var(--mono,'Martian Mono',monospace);color:var(--ink);background:var(--card);border:1px solid var(--line2);border-radius:4px;padding:8px 10px;transition:border-color .15s}.ds-doc textarea:hover{border-color:var(--mut)}.ds-doc textarea:focus-visible{outline:2px solid var(--ink);outline-offset:0;border-color:var(--ink)}.ds-doc .ft{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}.ds-doc .p{font:600 13px/1.2 var(--sans,'Public Sans',sans-serif);min-height:34px;padding:6px 12px;border:1px solid var(--ink);background:var(--ink);color:var(--card);border-radius:4px;cursor:pointer}.ds-doc .p:hover{background:color-mix(in srgb,var(--ink) 82%,var(--card))}.ds-doc .p:focus-visible{outline:2px solid var(--ink);outline-offset:2px}.ds-doc .chip{font-family:var(--mono),ui-monospace,monospace;font-stretch:87.5%;font-size:10.5px;line-height:1;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:var(--amber,#ffb000);color:var(--on-amber,#121212);padding:4px 6px;border-radius:3px}.ds-doc .ph{display:flex;gap:16px;align-items:flex-start;margin-top:16px}.ds-doc .none{width:64px;height:80px;flex:none;border:1px dashed var(--line2);border-radius:3px;background:var(--soft)}.ds-doc input[type=file]{font-size:13px}.ds-doc input[type=file]::file-selector-button{font:600 13px/1.2 var(--sans,'Public Sans',sans-serif);border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:4px;padding:6px 12px;margin-right:10px;cursor:pointer}.ds-doc input[type=file]::file-selector-button:hover{border-color:var(--ink)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Boarding Pass and Gate Board",
+    "overview": "Every offer is a boarding pass. Its facts sit in labeled segments separated by hairline rules, its five steps live on a perforated stub torn along a dashed line with punched notches, and anything that needs the user is lit gate-amber until they deal with it. The page around the passes is the terminal: a cool grey panel ground in daylight, the board's own slate night in dark mode, a plain top bar with the wordmark, four tabs carrying mono counts, and a connection line set like a departures readout.\n\nThe system is a working tool's, dense and quiet. Public Sans carries names, roles and prose at ordinary weights; Martian Mono, uppercase, tracked and narrowed, carries everything a gate agent would print: labels, codes, dates, scores, counts, states. Colour is almost absent: ink on stock, steel for secondary, one amber for attention, green for cleared, red only for faults and low scores. This world replaced the earlier white, black and signal-red Archivo \"departures board\" look; nothing from that look carries forward.\n\nAll four pages carry a signature composition. Apply is the pass: one offer at a time. Submitted is the gate board: every live application on one flat board, next follow-up first, with a due follow-up lit amber the way a gate lights a boarding call. Research is the inbox board: new offers on the same flat board, highest score first, each one shortlisted, skipped or opened for detail. Answers is the document boxes: your standing documents (answer sheet, targets, master CV, base letter, photo, desktop app) each in a box with a ruled head that states what is on file.",
+    "keyCharacteristics": [
+      "Boarding-pass anatomy: head row, labeled segments with 1px vertical rules, perforated stub.",
+      "Document-box anatomy: grotesk title and a mono status line over a hairline rule, a steel note, an action foot.",
+      "Board anatomy: one flat board, mono head over an ink rule, rows in a stated order (follow-up first on Submitted, highest score first on Research).",
+      "Amber is a signal, not a brand colour: needs-you or just-changed only.",
+      "Two voices: grotesk for what things are called, condensed mono for what a machine would stamp.",
+      "Flat stock on a grey ground; the pass is the only lifted object.",
+      "Small, firm corners (3-8px); dashed lines mean perforation, nothing else.",
+      "Light and dark are both first-class and chosen by the viewer, never by the page."
+    ],
+    "rules": [
+      {
+        "name": "The Gate Light Rule",
+        "body": "Amber means \"the user has to act here\" or \"this just changed\". It is never decoration, never a brand accent, never a hover. If nothing on the screen needs the user, no amber is visible.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Signals Rule",
+        "body": "Green is cleared, amber is attention, red is fault or a low score. A fourth signal colour does not exist.",
+        "section": "colors"
+      },
+      {
+        "name": "The Stamped Data Rule",
+        "body": "Anything a machine would print (labels, codes, dates, counts, scores, states, file names) is Martian Mono at width 87.5%. Names, roles and sentences are Public Sans. Never set prose in mono or labels in the grotesk.",
+        "section": "typography"
+      },
+      {
+        "name": "The Gate Size Rule",
+        "body": "Width 75% at 22px is reserved for the deadline on the pass. It is the one number on the page meant to be read from across the room. The gate board and the inbox board do not use it; their dates are Martian Mono at 14px.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Pass Rule",
+        "body": "Only the pass casts a shadow. Step lists, rail tickets, the gate and inbox boards, boxes and tables stay flat on stock with hairline borders.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep every themed colour as a `light-dark()` custom property on `:root`, and check light, dark and unset themes.",
+      "**Do** reserve gate-amber (#ffb000) for needs-you and just-changed, with on-amber ink on any amber fill.",
+      "**Do** set labels, codes, dates, counts, scores and states in Martian Mono at width 87.5%, uppercase and tracked 0.06em where they label something.",
+      "**Do** separate facts with 1px rules and labeled segments, the way a pass does.",
+      "**Do** keep corners between 3px and 8px, matched to the object's size.",
+      "**Do** draw icons as 16px strokes at 1.8 width in currentColor, inline SVG.",
+      "**Do** collapse finished work to a one-line summary and keep the open step's primary button the single ink-filled action."
+    ],
+    "donts": [
+      "**Don't** use amber for hover, decoration, brand emphasis or anything that does not need the user.",
+      "**Don't** introduce an app-navigation sidebar, soft shadowed cards, pastel status pills, or a horizontal stepper; the offer rail is a list of flat tickets, and progress lives on the stub and in step rows.",
+      "**Don't** shadow anything except the pass and the toast.",
+      "**Don't** use dashed lines except for perforation and not-yet-issued wells.",
+      "**Don't** bring back the previous white, black and signal-red Archivo look.",
+      "**Don't** restyle the CV preview or let it inherit theme colours.",
+      "**Don't** use Gate type (width 75%) for anything but the pass deadline."
+    ]
+  }
+}
