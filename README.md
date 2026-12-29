@@ -16,9 +16,20 @@ You need a Claude account that can publish artifacts.
 
 1. Clone this repo.
 2. Optional: in `index.html`, find "your settings" to change the defaults a new tracker starts with. Everything there can also be changed later in the app.
-3. Ask Claude to publish `index.html` as an artifact with the capabilities `db`, `sample`, `downloads` and `desktop`. Opened on its own, the page can't store anything.
+3. Ask Claude to publish `index.html` as an artifact with the capabilities `db`, `sample`, `downloads` and `desktop`, and with database rules that let only you read and write (see [Keep your data private](#keep-your-data-private)). Opened on its own, the page can't store anything.
 4. Open the artifact and click the gear at the top right (**Settings**). Paste the artifact's address as "This tracker's artifact", so Claude in chat can find your tracker, and optionally your claude.ai project's address. Folders, transcript, follow-up delay and score bands are there too.
 5. Go to **Answers** and fill in your targets, master CV and answer sheet.
+
+### Keep your data private
+The tracker's database holds your CV, contact details and form answers. A new artifact is private, but by default any signed-in person you share it with can read the shared data in its database. So:
+
+- Ask Claude to declare `db` with this rule, which limits reading and writing to you and anyone you make an editor:
+
+  ```json
+  {"db": {"rules": [{"path": "", "read": "admin", "write": "admin"}]}}
+  ```
+
+- Don't share your own tracker, even with the rule. To show someone the app, send them this repo or `preview.html`.
 
 ### Auto-fill (optional, macOS)
 Needs Node 20 or newer and JOBS installed as a desktop app.

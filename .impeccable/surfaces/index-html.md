@@ -52,7 +52,7 @@ FORM: Boarding Pass and Gate Board, inherited; seed: none (pinned) "create a 'sk
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
-# Settings (index.html#settings)
+# Settings (index.html#setup)
 
 Mode: Operate. The user sets, once and rarely after, how the tracker links to Claude chat, when follow-ups fall due, where the score bands sit, and where files go; then checks what works in this view and exports their data. Reached from a gear at the right end of the top bar, not a nav tab.
 
