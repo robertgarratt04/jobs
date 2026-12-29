@@ -64,26 +64,38 @@ Avoid: roles requiring fluent French or German, unpaid roles, undergraduate-only
 Writing rules: plain, specific, no clichés, British spelling for EU roles, American spelling for US roles.`,
     answerSheet: `# Answer sheet
 
-## Eligibility
-- Legally authorised to work in the EU: Yes (Italian citizen)
-- Legally authorised to work in the US: No
-- Require visa sponsorship: No in the EU, yes in the US
+## Personal details
+| Question | Answer |
+|---|---|
+| First name | Alex |
+| Last name | Rinaldi |
+| LinkedIn | linkedin.com/in/alexrinaldi-example |
+
+## Work authorization
+| Question | Answer |
+|---|---|
+| Legally authorised to work in the EU | Yes (Italian citizen) |
+| Legally authorised to work in the US | No |
+| Needs visa or sponsorship, now or in the future | No in the EU, yes in the US |
 
 ## Availability
-- Earliest start date: 2 February 2027
-- Internship length: up to 6 months
-- Graduation date: July 2027
+| Question | Answer |
+|---|---|
+| Earliest start date | 2 February 2027 |
+| Internship length | Up to 6 months |
+| Graduation date | July 2027 |
 
 ## Skills
-- Excel proficiency: beginner
-- Spanish level: B1
-
-## Links
-- LinkedIn: linkedin.com/in/alexrinaldi-example
+| Question | Answer |
+|---|---|
+| Excel proficiency | Beginner |
+| Spanish level | B1 |
 
 ## Demographics and consent
-- Gender: prefer not to say
-- Data processing consent: I consent
+| Question | Answer |
+|---|---|
+| Gender | Prefer not to say |
+| Data processing consent | I consent |
 
 ## Added from applications
 | Question | Answer | First asked by |

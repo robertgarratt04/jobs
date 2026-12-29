@@ -375,6 +375,55 @@ table.skdiff td.w .wt{display:block;font-size:13.5px;font-weight:600}
 .skld p{margin:6px 0;max-width:75ch}
 @media(max-width:1100px){.skgrid{grid-template-columns:minmax(0,1fr)}.skside{position:static}}
 @media(max-width:600px){.skcols{display:none}.skrow,.skev .skrow{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.skv{grid-column:1/-1}.skf{grid-template-columns:1fr}.sklog .k{display:none}.skld{padding-left:0}}
+/* Settings: the switchboard. One ruled row per setting: what it changes on the left, its control and a stamped readout of the effect on the right. */
+#gear{display:flex;align-items:center;justify-content:center;align-self:stretch;width:44px;margin:0 -8px -1px -12px;color:var(--mut);border-bottom:2px solid transparent;transition:color .15s}
+#gear:hover,#gear.on{color:var(--ink)}
+#gear.on{border-bottom-color:var(--ink)}
+#gear .ic{width:20px;height:20px;stroke-width:1.75;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#gear:hover .ic{transform:rotate(45deg)}
+.sets{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:16px;align-items:start}
+.sets .board{margin:0}
+.setcol{display:grid;gap:16px}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:8px 28px;padding:14px 16px;border-top:1px solid var(--line)}
+.bhead+.srow{border-top:0}
+.srow.kv{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.setn{font-weight:600;line-height:1.35}
+.sh{margin:3px 0 0;font-size:13px;line-height:1.45;color:var(--mut);max-width:56ch}
+.sh .mono{color:var(--ink)}
+.spad{margin:0;padding:0 16px 14px}
+.sctl{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.sctl>input{width:100%}
+.sout{font:500 11.5px/1.45 var(--mono);font-stretch:87.5%;color:var(--mut);overflow-wrap:anywhere}
+.sout b{font-weight:600;color:var(--ink)}
+.sfx{display:flex;align-items:center;gap:8px;font:500 12px var(--mono);font-stretch:87.5%;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.sfx input,.spair input{width:84px;font-variant-numeric:tabular-nums}
+.spair{display:flex;flex-wrap:wrap;gap:12px 16px}
+.spair label{display:flex;flex-direction:column;gap:5px}.spair label input{margin:0}
+.sline{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.setst{font:600 11px/1.3 var(--mono);font-stretch:87.5%;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.setst.on{color:var(--ok)}.setst.off{color:var(--mut)}.setst.bad{color:var(--red)}
+.serr{margin:0;font-size:13px;color:var(--red);text-transform:none;letter-spacing:0;font-family:var(--sans);font-weight:500}
+input[aria-invalid=true]{border-color:var(--red)}
+.sfoot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.sfoot button[hidden],.sfoot .chip[hidden]{display:none}
+.band{display:grid;width:100%;border:1px solid var(--line);border-radius:4px;overflow:hidden;font:600 10.5px/1 var(--mono);font-stretch:87.5%;text-transform:uppercase;letter-spacing:.06em}
+.band span{display:flex;flex-direction:column;gap:5px;padding:8px 8px 7px;border-top:3px solid;white-space:nowrap;overflow:hidden;transition:background-color .2s}
+.band span+span{border-left:1px solid var(--line)}
+.band small{font:500 11px/1 var(--mono);font-stretch:87.5%;letter-spacing:0;color:var(--mut);font-variant-numeric:tabular-nums}
+.band .lo{color:var(--red)}.band .mid{color:var(--warn)}.band .hi{color:var(--ok)}
+.scount{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:14px 16px}
+.scount div+div{border-left:1px solid var(--line);padding-left:12px}
+.scount dt{font:600 10.5px/1.3 var(--mono);font-stretch:87.5%;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.scount dd{margin:4px 0 0;font:700 20px/1.1 var(--mono);font-stretch:87.5%;font-variant-numeric:tabular-nums}
+@media(max-width:1100px){.sets{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){#gear{order:1;margin:0 -10px 0 auto;align-self:center;height:44px;border-bottom:0;border-radius:4px}#gear.on{background:var(--soft)}nav{order:2}#conn{order:3}#install{order:4}}
+@media(max-width:600px){.srow{grid-template-columns:minmax(0,1fr)}.srow.kv{grid-template-columns:minmax(0,1fr) auto}.scount{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}.scount div:nth-child(3){border-left:0;padding-left:0}#gear{margin-top:8px;height:40px}}
+.sintro{padding-top:12px}
+.mgrp{margin:0;padding:12px 16px 16px;border:0;border-top:1px solid var(--line)}
+.mgrp legend{float:left;width:100%;padding:2px 0 12px;font:700 14px/1.3 var(--sans);color:var(--ink)}
+.mgrid{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.mgrid .w2{grid-column:1/-1}
+@media(max-width:600px){.mgrid{grid-template-columns:minmax(0,1fr)}}
 /* CV preview, mirrors the master CV */
 .cvp{background:#fff;color:#000;border:1px solid var(--line);padding:28px 34px;font:10.2pt/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif;max-width:820px}
 .cvp header{text-align:center;margin-bottom:9pt;position:relative}
@@ -466,26 +515,38 @@ Avoid: roles requiring fluent French or German, unpaid roles, undergraduate-only
 Writing rules: plain, specific, no clichés, British spelling for EU roles, American spelling for US roles.`,
     answerSheet: `# Answer sheet
 
-## Eligibility
-- Legally authorised to work in the EU: Yes (Italian citizen)
-- Legally authorised to work in the US: No
-- Require visa sponsorship: No in the EU, yes in the US
+## Personal details
+| Question | Answer |
+|---|---|
+| First name | Alex |
+| Last name | Rinaldi |
+| LinkedIn | linkedin.com/in/alexrinaldi-example |
+
+## Work authorization
+| Question | Answer |
+|---|---|
+| Legally authorised to work in the EU | Yes (Italian citizen) |
+| Legally authorised to work in the US | No |
+| Needs visa or sponsorship, now or in the future | No in the EU, yes in the US |
 
 ## Availability
-- Earliest start date: 2 February 2027
-- Internship length: up to 6 months
-- Graduation date: July 2027
+| Question | Answer |
+|---|---|
+| Earliest start date | 2 February 2027 |
+| Internship length | Up to 6 months |
+| Graduation date | July 2027 |
 
 ## Skills
-- Excel proficiency: beginner
-- Spanish level: B1
-
-## Links
-- LinkedIn: linkedin.com/in/alexrinaldi-example
+| Question | Answer |
+|---|---|
+| Excel proficiency | Beginner |
+| Spanish level | B1 |
 
 ## Demographics and consent
-- Gender: prefer not to say
-- Data processing consent: I consent
+| Question | Answer |
+|---|---|
+| Gender | Prefer not to say |
+| Data processing consent | I consent |
 
 ## Added from applications
 | Question | Answer | First asked by |
@@ -777,6 +838,7 @@ I consent to Lumen processing my personal data for recruitment purposes`,
   </nav>
   <span id="conn">Connecting…</span>
   <button id="install" class="sm" hidden>Install as app</button>
+  <a id="gear" href="#settings" aria-label="Settings" title="Settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></a>
 </header>
 <main id="main"><p class="muted">Loading your applications…</p></main>
 <div id="toast" role="status"></div>
@@ -798,7 +860,7 @@ const safeUrl = u => /^https:\/\//i.test(u||'') ? u : '';
 const words = t => (String(t||'').trim().match(/\S+/g)||[]).length;
 
 let db = null, sample = null, downloads = null, desktop = null;
-/* ---------- your settings: edit these before you publish (see README.md) ---------- */
+/* ---------- your settings: defaults for a new tracker. Each one can be changed later on the Settings page (the gear), which saves it to profile/main. ---------- */
 const PROJECT_ID = '';        // the id in your claude.ai project's address; empty opens a new chat instead
 const ARTIFACT_SLUG = '';     // your published artifact's id, so Claude in chat can find this tracker's data
 const DEFAULT_FOLDER = '~/Documents/Job applications';   // tailored PDFs go here, one subfolder per company
@@ -808,8 +870,19 @@ let lastBadge = null;
 const nameParts = () => { const p = String(profile?.cv?.name||'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(' ').filter(Boolean); return p.length > 1 ? [p[0], p[p.length-1]] : p; };
 const cvFile = c => [...nameParts(), 'CV', fileCo(c)].join('_')+'.pdf';
 const letterFile = c => [...nameParts().reverse(), 'Cover_Letter', fileCo(c)].join('_')+'.pdf';
-const trackerRef = () => ARTIFACT_SLUG ? 'JOBS app (artifact '+ARTIFACT_SLUG+')' : 'JOBS app (my JOBS artifact)';
-const chatUrl = scheme => scheme+'://claude.ai/'+(PROJECT_ID ? 'project/'+PROJECT_ID : 'new');
+// Settings saved on the Settings page win over the defaults above.
+const SETTINGS = {
+  'set-proj': { f:'projectId', d:() => PROJECT_ID }, 'set-art': { f:'artifactSlug', d:() => ARTIFACT_SLUG },
+  'set-fu': { f:'followUpDays', d:() => 10 }, 'set-hi': { f:'scoreHi', d:() => 80 }, 'set-mid': { f:'scoreMid', d:() => 65 },
+  'set-fold': { f:'filesFolder', d:() => DEFAULT_FOLDER }, 'set-tr': { f:'transcriptFile', d:() => TRANSCRIPT_FILE }, 'set-fill': { f:'fillerFolder', d:() => FILLER_DEFAULT }
+};
+const setting = k => { const v = profile?.[SETTINGS[k].f]; return v === undefined || v === null || v === '' ? SETTINGS[k].d() : v; };
+const intIn = (v, lo, hi) => { const n = Number(v); return Number.isInteger(n) && n >= lo && n <= hi ? n : null; };
+const followDays = () => intIn(setting('set-fu'), 1, 90) ?? 10;
+const bands = () => { const hi = intIn(setting('set-hi'), 2, 100), mid = intIn(setting('set-mid'), 1, 99); return hi && mid && mid < hi ? { hi, mid } : { hi:80, mid:65 }; };
+const filesBase = () => String(setting('set-fold')).replace(/\/+$/,'');
+const trackerRef = () => setting('set-art') ? 'JOBS app (artifact '+setting('set-art')+')' : 'JOBS app (my JOBS artifact)';
+const chatUrl = scheme => scheme+'://claude.ai/'+(setting('set-proj') ? 'project/'+setting('set-proj') : 'new');
 // What a new user starts from. Saved only when they save something.
 const BLANK_PROFILE = {
   cv: { name:'', contact:[], tagline:'', sections:[
@@ -850,7 +923,7 @@ Writing rules: plain, specific, no clichés.`,
 const autoOn = () => !!desktop?.fs && profile?.autoSave !== false;
 const jobs = new Map();
 let profile = null, profileVersionSeen = false, jobsSeen = false;
-const ui = { view:'submitted', sel:null, del:null, want:null, reveal:null, ft:null, busy:{}, drafts:{}, open:{}, q:'', all:false, showFallback:null, saved:{}, notif:null, steps:{}, fresh:{}, why:{}, cvPdf:{} };
+const ui = { setErr:{}, install:null, view:'submitted', sel:null, del:null, want:null, reveal:null, ft:null, busy:{}, drafts:{}, open:{}, q:'', all:false, showFallback:null, saved:{}, notif:null, steps:{}, fresh:{}, why:{}, cvPdf:{} };
 const D = ui.drafts;
 
 function toast(msg, ms = 3200){ const t = $('#toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(()=> t.style.display = 'none', ms); }
@@ -908,9 +981,10 @@ function render(){
   const a = document.activeElement, keep = a && a.id && main.contains(a) ? { id:a.id, v:a.value, s:a.selectionStart, e:a.selectionEnd } : null;
   const sc = window.scrollY;
   for (const l of document.querySelectorAll('#nav a')) l.classList.toggle('on', l.dataset.v === ui.view);
+  { const g = $('#gear'), on = ui.view === 'settings'; g.classList.toggle('on', on); if (on) g.setAttribute('aria-current', 'page'); else g.removeAttribute('aria-current'); }
   { const n = $('#nav'), on = n.querySelector('a.on'); if (on && n.scrollWidth > n.clientWidth) n.scrollLeft += on.getBoundingClientRect().left - n.getBoundingClientRect().left - (n.clientWidth - on.offsetWidth) / 2; }
   setCounts();
-  main.innerHTML = ({ submitted:vSubmitted, apply:vApply, skills:vSkills, answers:vAnswers, research:vResearch }[ui.view] || vSubmitted)();
+  main.innerHTML = ({ submitted:vSubmitted, apply:vApply, skills:vSkills, answers:vAnswers, research:vResearch, settings:vSettings }[ui.view] || vSubmitted)();
   if (keep) { const el = document.getElementById(keep.id); if (el) { if ('value' in el && keep.v !== undefined && el.tagName !== 'SELECT') el.value = keep.v; el.focus({preventScroll:true}); try { el.setSelectionRange(keep.s, keep.e); } catch {} } }
   window.scrollTo(0, sc);
   fitWhy();
@@ -931,7 +1005,7 @@ function setCounts(){
   if (desktop?.fs !== undefined && desktop?.app && lastBadge !== due) { lastBadge = due; desktop.app.dock.setBadge(due ? String(due) : '').catch(()=>{}); }
   for (const l of document.querySelectorAll('#nav a')) { const v = n[l.dataset.v]; l.innerHTML = esc(l.textContent.replace(/\s*\d+$/,'')) + (v ? '<span class="n">'+v+'</span>' : ''); }
 }
-const scoreB = s => s == null || s === '' ? '<span class="sc muted">–</span>' : `<span class="sc ${s>=80?'hi':s>=65?'mid':'lo'}">${esc(Math.round(s))}</span>`;
+const scoreB = s => s == null || s === '' ? '<span class="sc muted">–</span>' : `<span class="sc ${s>=bands().hi?'hi':s>=bands().mid?'mid':'lo'}">${esc(Math.round(s))}</span>`;
 const statusSel = (j, id = 'st-'+j.id) => `<select id="${id}" data-job="${esc(j.id)}" data-f="status" aria-label="Status">${STATUSES.map(s=>`<option${s===j.status?' selected':''}>${s}</option>`).join('')}</select>`;
 const link = (u, t='Open') => safeUrl(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : '';
 const busyBox = key => ui.busy[key] ? `<div class="busy"><span id="bz-${esc(key)}">${esc(ui.busy[key].text)}</span><button class="sm" data-act="stop" data-key="${esc(key)}">Stop</button></div>` : '';
@@ -1377,7 +1451,7 @@ function vAnswers(){
   const asTxt = D['as'] ?? profile.answerSheet ?? '', tgTxt = D['tg'] ?? profile.targets ?? '', blTxt = D['bl'] ?? profile.baseLetter ?? '';
   const asDirty = D['as']!==undefined && D['as']!==profile.answerSheet;
   return `<h2>Answers and profile</h2><p class="lead">What Claude uses for every application. Edit, then save. New answers from application forms land at the bottom of the answer sheet, and answers you correct on a form are updated here.</p>
-  ${String(profile.cv?.name||'').trim() ? '' : `<section class="box hl doc" aria-labelledby="h-st" style="margin-bottom:16px">${docHead('h-st','Start here','New tracker')}<p class="dnote" style="margin:0">Fill in three things, in this order: Targets and rules, Master CV and Answer sheet. Claude only uses what you write here. For the master CV, you can give Claude your CV in a chat, ask for it in the JSON shape shown under "Edit master CV data", and paste the result there.</p></section>`}
+  ${String(profile.cv?.name||'').trim() ? '' : `<section class="box hl doc" aria-labelledby="h-st" style="margin-bottom:16px">${docHead('h-st','Start here','New tracker')}<p class="dnote" style="margin:0">Fill in your master CV first, then your details under About you in Settings (the gear at the top right; it can copy them from the CV), then Targets and rules and the rest of the Answer sheet. Claude only uses what you write here. For the master CV, you can give Claude your CV in a chat, ask for it in the JSON shape shown under "Edit master CV data", and paste the result there.</p></section>`}
   ${waitBox()}
   <div class="docs">
   <section class="box hl doc d-as" aria-labelledby="h-as">${docHead('h-as','Answer sheet', `Markdown · ${lineCount(asTxt)} line${lineCount(asTxt)===1?'':'s'}`)}<p class="dnote">Standing answers for application forms (Markdown).</p>
@@ -1442,6 +1516,205 @@ function desktopBox(){
    <p class="small muted" style="margin:4px 0 0">"Auto-fill form" saves the PDFs, writes application.json into the company folder and runs fill.command from this folder. <button class="sm" data-act="savefill">Save auto-fill folder</button></p>
    <div class="dfoot"><button class="pri sm" data-act="savefold">Save folder</button><button class="sm" data-act="autosave">${autoOn() ? 'Turn off automatic saving' : 'Turn on automatic saving'}</button>
    ${ui.notif === 'granted' ? '<span class="small muted">Follow-up alerts are on.</span>' : ui.notif === 'denied' ? '<button class="sm" data-act="perms">Follow-up alerts are off: change permissions</button>' : '<button class="sm" data-act="notifon">Turn on follow-up alerts</button>'}</div></section>`;
+}
+
+/* ===== Settings: the switchboard (behind the gear) ===== */
+const SET_GROUPS = { chat:['set-proj','set-art'], apps:['set-fu','set-hi','set-mid'], files:['set-fold','set-tr','set-fill'] };
+const setVal = k => String(D[k] ?? setting(k));
+const setDirty = g => SET_GROUPS[g].some(k => D[k] !== undefined && D[k].trim() !== String(setting(k)));
+// A pasted claude.ai address keeps only its id.
+const idFrom = (v, re) => { v = String(v||'').trim(); const m = v.match(re); return m ? m[1] : v; };
+const projOf = v => idFrom(v, /\/project\/([\w-]+)/);
+const artOf = v => idFrom(v, /\/(?:public\/)?artifacts?\/([\w-]+)/);
+const bandCols = (hi, mid) => `minmax(88px,${mid}fr) minmax(88px,${hi - mid}fr) minmax(88px,${101 - hi}fr)`;
+function bandStrip(hi, mid){
+  return `<div class="band" id="set-band" style="grid-template-columns:${bandCols(hi, mid)}" aria-hidden="true">
+   <span class="lo">Low<small>0–${mid - 1}</small></span><span class="mid">Possible<small>${mid}–${hi - 1}</small></span><span class="hi">Strong<small>${hi}–100</small></span></div>`;
+}
+const sRow = (name, help, ctl, id) => `<div class="srow"><div><div class="setn"${id ? ` id="${id}"` : ''}>${name}</div>${help ? `<p class="sh">${help}</p>` : ''}</div><div class="sctl">${ctl}</div></div>`;
+const sErr = k => ui.setErr?.[k] ? `<p class="serr" id="${k}-err">${esc(ui.setErr[k])}</p>` : '';
+const sInp = (k, label, extra = '') => `<input id="${k}" data-draft aria-label="${label}" value="${esc(setVal(k))}"${ui.setErr?.[k] ? ` aria-invalid="true" aria-describedby="${k}-err"` : ''} ${extra}>${sErr(k)}`;
+const sFoot = (g, label) => `<div class="sfoot"><button class="pri sm" data-act="setsave" data-key="${g}" ${setDirty(g) ? '' : 'disabled'}>${label}</button><button class="sm" data-act="setundo" data-key="${g}" ${setDirty(g) ? '' : 'hidden'}>Discard</button><span class="chip" data-dirty="${g}" ${setDirty(g) ? '' : 'hidden'}>Unsaved changes</span></div>`;
+const stamp = (txt, cls = '') => `<span class="setst ${cls}">${esc(txt)}</span>`;
+/* About you: the answer sheet's essential rows, edited as fields. Each field reads and writes its row
+   in the answer sheet (any section, matched by question), so Claude, form answers and auto-fill see it at once. */
+const ME = [
+  { sec:'Personal details', rows:[
+    ['first', 'First name', ['given name']], ['last', 'Last name', ['family name', 'surname']],
+    ['email', 'Email', ['email address', 'e mail']], ['phone', 'Phone, with country code', ['phone', 'phone number', 'mobile', 'mobile number']],
+    ['city', 'City and country of residence', ['current location', 'city of residence', 'location', 'city']], ['nat', 'Nationality', ['citizenship']],
+    ['li', 'LinkedIn', ['linkedin profile url', 'linkedin url', 'linkedin profile']] ] },
+  { sec:'Education', rows:[
+    ['uni', 'University', ['university or school', 'school', 'institution']], ['deg', 'Degree and field of study', ['degree', 'field of study', 'current degree']],
+    ['grad', 'Expected graduation', ['graduation date', 'graduation']] ] },
+  { sec:'Work authorization', rows:[
+    ['weu', 'Legally authorised to work in the EU', ['legally authorized to work in the eu', 'authorised to work in the eu']],
+    ['wus', 'Legally authorised to work in the US', ['legally authorized to work in the us', 'authorised to work in the us']],
+    ['spon', 'Needs visa or sponsorship, now or in the future', ['require visa sponsorship', 'needs visa sponsorship', 'requires sponsorship']] ] },
+  { sec:'Availability', rows:[
+    ['start', 'Earliest start date', ['start date', 'available from']], ['len', 'Available for how long', ['internship length', 'duration', 'available for']],
+    ['notice', 'Notice period', []] ] }
+];
+let meRowsC = null;
+const meRows = () => meRowsC ??= ME.flatMap(g => g.rows.map(([k, q, al]) => ({ k, q, sec:g.sec, names:new Set([q, ...al].map(qNorm)) })));
+const ME_HINT = { email:'name@example.com', phone:'e.g. +33 6 12 34 56 78', city:'e.g. Lyon, France', li:'linkedin.com/in/…', uni:'Its full official name', deg:'e.g. MSc in Finance', grad:'Month and year', weu:'Yes or No', wus:'Yes or No', spon:'Yes, No, or a rule: "No in the EU, yes in the US"', start:'A date, or "from June 2027"', len:'e.g. 6 months', notice:'e.g. None, student' };
+const meRow = (md, r) => sheetTable(md).find(x => x.section !== SEC_WAIT && x.section !== SEC_ADDED && r.names.has(qNorm(x.cells[0])));
+const meSaved = r => plain(meRow(profile?.answerSheet, r)?.cells[1] ?? '');
+const meVal = r => String(D['me-'+r.k] ?? meSaved(r));
+const meDirty = () => meRows().some(r => D['me-'+r.k] !== undefined && D['me-'+r.k].trim() !== meSaved(r));
+// Sets one answer: updates the row wherever it is; a missing row is added to its section (made if needed, above the app's own sections).
+function sheetPut(md, r, answer){
+  const hit = meRow(md, r);
+  if (hit) return sheetSetAnswer(md, hit.line, answer);
+  if (!answer) return md;
+  const lines = String(md||'').split('\n'); let s = sectionRange(lines, r.sec);
+  if (!s) {
+    let at = lines.findIndex(l => ['## '+SEC_ADDED, '## '+SEC_WAIT].includes(l.trim())); if (at < 0) at = lines.length;
+    while (at > 0 && !lines[at-1].trim()) at--;
+    lines.splice(at, 0, '', '## '+r.sec, '| Question | Answer |', '|---|---|'); s = sectionRange(lines, r.sec);
+  }
+  let at = s[0] + 1, cols = 2;
+  for (let i = s[0]+1; i < s[1]; i++) if (lines[i].trim().startsWith('|')) { at = i + 1; if (/^\|\s*:?-{2,}/.test(lines[i].trim())) cols = lines[i].trim().replace(/^\||\|$/g,'').split('|').length; }
+  if (at === s[0] + 1) { lines.splice(at, 0, '| Question | Answer |', '|---|---|'); at += 2; }
+  lines.splice(at, 0, '| ' + [r.q, cellTxt(answer), ...Array(Math.max(0, cols - 2)).fill('')].join(' | ') + ' |');
+  return lines.join('\n');
+}
+// What the master CV already says, offered for empty fields only.
+function meFromCV(){
+  const cv = profile?.cv || {}, c = cv.contact || [], n = String(cv.name||'').trim().split(/\s+/).filter(Boolean), out = {};
+  if (n.length > 1) { out.first = n.slice(0, -1).join(' '); out.last = n[n.length-1]; }
+  out.email = c.find(x => /@/.test(x)); out.phone = c.find(x => /^\+?[\d\s().-]{7,}$/.test(x)); out.li = c.find(x => /linkedin\.com/i.test(x));
+  out.city = c.find(x => x !== out.email && x !== out.phone && x !== out.li && !/https?:|www\.|\.com|\d{4}/i.test(x));
+  const ed = (cv.sections||[]).find(x => /educat/i.test(x.title||''))?.entries?.[0];
+  if (ed?.title) out.deg = plain(ed.title);
+  const g = String(ed?.sub||'').match(/graduation\s+(\w+\s+\d{4})/i) || String(ed?.dates||'').match(/[–-]\s*(\w+\s+\d{4})\s*$/);
+  if (g) out.grad = g[1];
+  for (const k of Object.keys(out)) if (!out[k]) delete out[k];
+  return out;
+}
+function meBoard(){
+  const filled = meRows().filter(r => meVal(r).trim()).length, miss = meRows().length - filled, cvHas = meFromCV();
+  const fillable = meRows().filter(r => !meVal(r).trim() && cvHas[r.k]).length, dirty = meDirty();
+  return `<section class="board" aria-labelledby="set-h-me"><div class="bhead"><h3 id="set-h-me">About you</h3><span>${miss ? `<span class="chip">${miss} missing</span> ` : ''}${filled} of ${meRows().length} on the answer sheet</span></div>
+   <p class="sh spad sintro">The answers almost every application form asks for. They live in your answer sheet, so form answers, auto-fill and every letter use them. Write a rule when it depends: “No in the EU, yes in the US”.</p>
+   ${ME.map(g => `<fieldset class="mgrp"><legend>${esc(g.sec)}</legend><div class="mgrid">${g.rows.map(([k, q]) => {
+     const r = meRows().find(x => x.k === k), v = meVal(r), wide = ['city','li','spon','deg','uni'].includes(k);
+     return `<label${wide ? ' class="w2"' : ''}>${esc(q)}<input id="me-${k}" data-draft value="${esc(v)}" placeholder="${esc(ME_HINT[k] || '')}" autocomplete="off"${['weu','wus'].includes(k) ? ' list="me-yn"' : ''}></label>`;
+   }).join('')}</div></fieldset>`).join('')}
+   <datalist id="me-yn"><option value="Yes"><option value="No"></datalist>
+   <div class="sfoot"><button class="pri sm" data-act="mesave" ${dirty ? '' : 'disabled'}>Save to answer sheet</button><button class="sm" data-act="meundo" ${dirty ? '' : 'hidden'}>Discard</button>
+    ${fillable ? `<button class="sm" data-act="mecv">Fill ${fillable} from master CV</button>` : ''}<span class="chip" data-dirty="me" ${dirty ? '' : 'hidden'}>Unsaved changes</span></div></section>`;
+}
+function meSave(){
+  if (sheetDirty()) return toast('You have unsaved answer-sheet edits on Answers. Save or discard them first.', 5000);
+  let md = profile.answerSheet || '', n = 0;
+  for (const r of meRows()) { const d = D['me-'+r.k]; if (d === undefined || d.trim() === meSaved(r)) continue; md = sheetPut(md, r, d.trim()); n++; }
+  if (!n) return toast('No changes.');
+  saveProfile({ answerSheet:md }); for (const r of meRows()) delete D['me-'+r.k];
+  toast(n+' answer'+(n===1?'':'s')+' saved to your answer sheet.'); render();
+}
+function vSettings(){
+  if (!profile) return `<h2>Settings</h2><div class="empty">Your profile hasn't loaded yet.</div>`;
+  const b = { hi:intIn(setVal('set-hi'), 2, 100) ?? bands().hi, mid:intIn(setVal('set-mid'), 1, 99) ?? bands().mid };
+  if (b.mid >= b.hi) Object.assign(b, bands());
+  const dk = !!desktop?.fs, pid = projOf(setVal('set-proj')), art = artOf(setVal('set-art'));
+  return `<h2>Settings</h2><p class="lead">Your basic details for application forms, then how this tracker links to Claude chat, when follow-ups fall due, how scores are banded and where files go. Saved to your account, so the desktop app and every browser use the same settings.</p>
+  <div class="sets"><div class="setcol">
+  ${meBoard()}
+  <section class="board" aria-labelledby="set-h-chat"><div class="bhead"><h3 id="set-h-chat">Claude chat</h3><span>Hand-offs and Open Claude</span></div>
+   ${sRow('Project', 'Paste your claude.ai project’s address or its id. Hand-offs and Open Claude then start the chat inside that project, with its files. Empty opens a new chat.',
+     sInp('set-proj', 'Project', 'placeholder="claude.ai/project/…" autocomplete="off" spellcheck="false"') + `<span class="sout" id="set-proj-out">Opens <b>claude.ai/${pid ? 'project/'+esc(pid) : 'new'}</b></span>`)}
+   ${sRow('This tracker’s artifact', 'This page’s address or id once published, so Claude in a chat can find your applications when you ask it to add offers.',
+     sInp('set-art', 'Tracker artifact', 'placeholder="claude.ai/artifacts/…" autocomplete="off" spellcheck="false"') + `<span class="sout" id="set-art-out">Chat calls it <b>${esc(art ? 'JOBS app (artifact '+art+')' : 'JOBS app (my JOBS artifact)')}</b></span>`)}
+   ${sFoot('chat', 'Save chat links')}</section>
+
+  <section class="board" aria-labelledby="set-h-apps"><div class="bhead"><h3 id="set-h-apps">Applications</h3><span>Follow-ups and scores</span></div>
+   ${sRow('Follow up after', 'Marking an offer applied sets its follow-up this many days out. Applications already sent keep their date.',
+     `<div class="sfx">${sInp('set-fu', 'Follow up after, in days', 'type="number" min="1" max="90" step="1" inputmode="numeric"')}<span>days</span></div><span class="sout" id="set-fu-out">Applied today: follow up <b>${esc(fmtD(addDays(ymd(), intIn(setVal('set-fu'), 1, 90) ?? followDays())))}</b></span>`)}
+   ${sRow('Score bands', 'Where a score out of 100 turns from red to amber to green on Research, Apply and Submitted. Claude scores the same either way.',
+     `<div class="spair"><label>Strong from${sInp('set-hi', 'Strong from', 'type="number" min="2" max="100" step="1" inputmode="numeric"')}</label><label>Possible from${sInp('set-mid', 'Possible from', 'type="number" min="1" max="99" step="1" inputmode="numeric"')}</label></div>${bandStrip(b.hi, b.mid)}`)}
+   ${sFoot('apps', 'Save application settings')}</section>
+
+  <section class="board" aria-labelledby="set-h-files"><div class="bhead"><h3 id="set-h-files">Files</h3><span>PDFs, transcript and auto-fill</span></div>
+   ${sRow('Folder for tailored files', 'CV and cover letter PDFs go here, one subfolder per company in capitals. Hand-offs name this folder too.',
+     sInp('set-fold', 'Folder for tailored files', 'autocomplete="off" spellcheck="false"') + `<span class="sout">e.g. <b>${esc(String(setVal('set-fold')).replace(/\/+$/,''))}/ACME/</b></span>`)}
+   ${sRow('Transcript', 'Optional. A file in that folder that auto-fill attaches when a form asks for a transcript.',
+     sInp('set-tr', 'Transcript file name', 'autocomplete="off" spellcheck="false" placeholder="Transcript.pdf"'))}
+   ${sRow('Auto-fill script folder', 'Where the filler tool lives. Auto-fill form runs fill.command from here.',
+     sInp('set-fill', 'Auto-fill script folder', 'autocomplete="off" spellcheck="false"'))}
+   ${sFoot('files', 'Save folders')}</section>
+
+  <section class="board" aria-labelledby="set-h-dk"><div class="bhead"><h3 id="set-h-dk">Desktop app</h3><span>${dk ? 'Installed · changes apply at once' : 'Not installed in this view'}</span></div>
+   ${sRow('Save PDFs automatically', 'Whenever a CV or cover letter is created, revised or edited, and again when you mark the offer applied.',
+     dk ? `<div class="sline">${stamp(autoOn() ? 'On' : 'Off', autoOn() ? 'on' : 'off')}<button class="sm" data-act="autosave">${autoOn() ? 'Turn off' : 'Turn on'}</button></div>` : `<div class="sline">${stamp('Desktop app only', 'off')}</div>`)}
+   ${sRow('Follow-up alerts', 'A notification on the day an application is due for a follow-up. Due follow-ups also show on the app icon.',
+     !dk ? `<div class="sline">${stamp('Desktop app only', 'off')}</div>`
+     : ui.notif === 'granted' ? `<div class="sline">${stamp('On', 'on')}<button class="sm" data-act="perms">Change permissions</button></div>`
+     : ui.notif === 'denied' ? `<div class="sline">${stamp('Blocked', 'off')}<button class="sm" data-act="perms">Change permissions</button></div>`
+     : `<div class="sline">${stamp('Off', 'off')}<button class="sm" data-act="notifon">Turn on</button></div>`)}
+  </section>
+  </div>
+  <div class="setcol">${viewBoard()}${dataBoard()}</div></div>`;
+}
+function viewBoard(){
+  const dk = desktop?.fs ? stamp('Installed', 'on') : ui.install === 'available' ? `<span class="sline">${stamp('Not installed', 'off')}<button class="sm" data-act="install">Install as app</button></span>` : stamp('Not here', 'off');
+  const r = (name, help, st) => `<div class="srow kv"><div><div class="setn">${name}</div><p class="sh">${help}</p></div><div class="sctl">${st}</div></div>`;
+  return `<section class="board" aria-labelledby="set-h-view"><div class="bhead"><h3 id="set-h-view">This view</h3><span>What works here</span></div>
+   ${r('Storage', 'Your offers and profile, saved to your account.', db ? stamp('Live', 'on') : stamp('Off', 'bad'))}
+   ${r('Claude', 'Scoring, job cards, CVs, letters, form answers and prep.', sample ? stamp('Live', 'on') : stamp('Off', 'off'))}
+   ${r('Downloads', 'Save PDFs and the CSV export.', downloads ? stamp('Live', 'on') : stamp('Off', 'off'))}
+   ${r('Desktop app', 'Its own window, company folders, alerts and auto-fill.', dk)}</section>`;
+}
+function dataBoard(){
+  const all = [...jobs.values()], c = f => all.filter(f).length;
+  const rows = [['Research', c(j => j.status === 'Found')], ['Apply', c(j => IN_PROGRESS.includes(j.status))], ['Submitted', c(j => SUBMITTED.includes(j.status))], ['Skipped', c(j => j.status === 'Skipped')]];
+  const when = profile?.updatedAt ? new Date(profile.updatedAt) : null;
+  return `<section class="board" aria-labelledby="set-h-data"><div class="bhead"><h3 id="set-h-data">Your data</h3><span>${all.length} offer${all.length === 1 ? '' : 's'}</span></div>
+   <dl class="scount">${rows.map(([k, n]) => `<div><dt>${k}</dt><dd>${n}</dd></div>`).join('')}</dl>
+   <p class="sh spad">Profile last saved ${when ? `<span class="mono">${esc(fmtD(ymd(when)))} ${esc(z(when.getHours())+':'+z(when.getMinutes()))}</span>` : 'never: fill in Answers to start'}.</p>
+   <div class="sfoot"><button class="sm" data-act="csv" ${downloads ? '' : 'disabled'}>Export all offers as CSV</button>${downloads ? '' : '<span class="small muted">Downloads aren’t available in this view.</span>'}</div></section>`;
+}
+// Live readouts while typing, without re-rendering the page.
+function setMarks(){
+  { const d = meDirty(), sv = main.querySelector('[data-act=mesave]'); if (sv) { sv.disabled = !d; main.querySelector('[data-act=meundo]').hidden = !d; main.querySelector('[data-dirty=me]').hidden = !d; } }
+  for (const g of Object.keys(SET_GROUPS)) {
+    const d = setDirty(g), sv = main.querySelector(`[data-act=setsave][data-key=${g}]`); if (!sv) continue;
+    sv.disabled = !d; main.querySelector(`[data-act=setundo][data-key=${g}]`).hidden = !d; main.querySelector(`[data-dirty=${g}]`).hidden = !d;
+  }
+  const out = (id, html) => { const el = $('#'+id); if (el) el.innerHTML = html; };
+  const pid = projOf(setVal('set-proj')), art = artOf(setVal('set-art'));
+  out('set-proj-out', `Opens <b>claude.ai/${pid ? 'project/'+esc(pid) : 'new'}</b>`);
+  out('set-art-out', `Chat calls it <b>${esc(art ? 'JOBS app (artifact '+art+')' : 'JOBS app (my JOBS artifact)')}</b>`);
+  const fu = intIn(setVal('set-fu'), 1, 90);
+  out('set-fu-out', fu ? `Applied today: follow up <b>${esc(fmtD(addDays(ymd(), fu)))}</b>` : 'Enter a whole number of days, 1 to 90.');
+  const hi = intIn(setVal('set-hi'), 2, 100), mid = intIn(setVal('set-mid'), 1, 99), band = $('#set-band');
+  if (band && hi && mid && mid < hi) band.outerHTML = bandStrip(hi, mid);
+}
+function setSave(g){
+  const v = k => setVal(k).trim(), err = {};
+  let f = {};
+  if (g === 'chat') {
+    const p = projOf(v('set-proj')), a = artOf(v('set-art'));
+    if (p && !/^[\w-]+$/.test(p)) err['set-proj'] = 'That isn’t a project address. Copy it from the browser bar on your project’s page.';
+    if (a && !/^[\w-]+$/.test(a)) err['set-art'] = 'That isn’t an artifact address. Copy it from the browser bar with this page open.';
+    f = { projectId:p, artifactSlug:a };
+  } else if (g === 'apps') {
+    const fu = intIn(v('set-fu'), 1, 90), hi = intIn(v('set-hi'), 2, 100), mid = intIn(v('set-mid'), 1, 99);
+    if (!fu) err['set-fu'] = 'Use a whole number of days, 1 to 90.';
+    if (!hi) err['set-hi'] = 'Use a whole number, 2 to 100.';
+    if (!mid) err['set-mid'] = 'Use a whole number, 1 to 99.';
+    else if (hi && mid >= hi) err['set-mid'] = 'Possible must start below Strong ('+hi+').';
+    f = { followUpDays:fu, scoreHi:hi, scoreMid:mid };
+  } else {
+    if (!v('set-fold')) err['set-fold'] = 'Name a folder, e.g. '+DEFAULT_FOLDER+'.';
+    if (/[\/\\]/.test(v('set-tr'))) err['set-tr'] = 'Just the file name: the file sits in the folder above.';
+    if (!v('set-fill')) err['set-fill'] = 'Name the folder that holds fill.command.';
+    f = { filesFolder:v('set-fold').replace(/\/+$/,''), transcriptFile:v('set-tr'), fillerFolder:v('set-fill').replace(/\/+$/,'') };
+  }
+  ui.setErr = { ...(ui.setErr||{}) }; for (const k of SET_GROUPS[g]) delete ui.setErr[k];
+  if (Object.keys(err).length) { Object.assign(ui.setErr, err); render(); $('#'+Object.keys(err)[0])?.focus(); return; }
+  saveProfile(f); for (const k of SET_GROUPS[g]) delete D[k];
+  toast({ chat:'Chat links saved.', apps:'Saved. Scores and new follow-ups use these from now on.', files:'Folders saved.' }[g]); render();
 }
 
 /* ===== Page 4: Research ===== */
@@ -1637,7 +1910,7 @@ async function exportPack(id){
   const dir = await companyDir(j.company);
   const exists = async p => p && await desktop.fs.exists(p).catch(() => false);
   const cvP = dir+'/'+cvFile(j.company), clP = dir+'/'+letterFile(j.company);
-  const trP = (profile?.filesFolder || DEFAULT_FOLDER).replace(/\/+$/,'') + '/'+TRANSCRIPT_FILE;
+  const trP = filesBase() + '/'+setting('set-tr');
   const pack = {
     version: 1, exportedAt: new Date().toISOString(),
     job: { id:j.id, company:j.company, role:j.role, location:j.location, link:j.link || '', applyUrl: safeUrl(j.applyUrl) ? j.applyUrl : '', region: isUS(j.location) ? 'US' : 'EU' },
@@ -2069,6 +2342,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && ui.del) { 
 document.addEventListener('input', e => {
   const t = e.target;
   if (t.dataset.draft !== undefined) D[t.id] = t.value;
+  if (t.id.startsWith('set-') || t.id.startsWith('me-')) setMarks();
   if (t.id === 'q') { ui.q = t.value; const tb = $('#tbl'); if (tb) tb.innerHTML = fullTable(); }
 });
 document.addEventListener('change', async e => {
@@ -2092,7 +2366,7 @@ document.addEventListener('change', async e => {
 });
 function setStatus(id, s){
   const j = jobs.get(id), f = { status:s };
-  if (s === 'Applied' && !j.appliedDate) { f.appliedDate = ymd(); f.followUp = addDays(ymd(), 10); }
+  if (s === 'Applied' && !j.appliedDate) { f.appliedDate = ymd(); f.followUp = addDays(ymd(), followDays()); }
   saveJob(id, f); render();
 }
 document.addEventListener('click', async e => {
@@ -2137,7 +2411,7 @@ Files to attach: ${j.cvT ? cvFile(j.company) : 'a tailored CV (not made yet)'}${
 Fill the form in the built-in browser, show me the full summary, and wait for me to say "submit". Then set the job to Applied in the artifact.`;
       return toChat(txt, id);
     }
-    case 'applied': autoSave(id, ['cv','cl']); setStatus(id, 'Applied'); toast(j.company+' marked applied. Follow-up set for '+fmtD(addDays(ymd(),10))+'.'); location.hash = '#submitted'; break;
+    case 'applied': autoSave(id, ['cv','cl']); setStatus(id, 'Applied'); toast(j.company+' marked applied. Follow-up set for '+fmtD(addDays(ymd(),followDays()))+'.'); location.hash = '#submitted'; break;
     case 'searchprompt': {
       const txt = `Search
 Roles: ${D.sr ?? 'the target roles in my profile'}. Locations: ${D.sl ?? 'the target locations in my profile'}. Posted: ${D.sd ?? 'last 7 days'}.
@@ -2182,6 +2456,12 @@ Skip anything already in the ${trackerRef()}. For each new offer, add a document
     case 'skdrop': ui.skProp = null; delete D['sk-rev']; render(); break;
     case 'skclear': for (const k of Object.keys(D)) if (k.startsWith('sk-') && k !== 'sk-rev') delete D[k]; render(); break;
     case 'skok': ui.skDone = null; render(); break;
+    case 'setsave': return setSave(b.dataset.key);
+    case 'mesave': return meSave();
+    case 'meundo': for (const r of meRows()) delete D['me-'+r.k]; render(); break;
+    case 'mecv': { const c = meFromCV(); for (const r of meRows()) if (!meVal(r).trim() && c[r.k]) D['me-'+r.k] = c[r.k]; render(); toast('Filled from your master CV. Check them, then save.'); break; }
+    case 'setundo': for (const k of SET_GROUPS[b.dataset.key]) { delete D[k]; if (ui.setErr) delete ui.setErr[k]; } render(); break;
+    case 'install': desktop?.install?.request().then(r => { if (r === 'installed') { ui.install = 'installed'; $('#install').hidden = true; toast('Installing… open "JOBS" from your apps.'); render(); } }).catch(() => toast('Install failed.')); break;
     case 'savefill': { const v = (D.ffill||'').trim(); if (!v) return toast('No changes.'); saveProfile({ fillerFolder:v }); delete D.ffill; toast('Auto-fill folder saved.'); render(); break; }
     case 'autosave': saveProfile({ autoSave: !(profile?.autoSave !== false) }); render(); break;
     case 'reveal': desktop?.shell?.showItemInFolder(b.dataset.path).catch(e => toast('Can\'t open the folder: '+String(e?.message||e).split(':')[0])); break;
@@ -2237,7 +2517,7 @@ async function exportCsv(){
 function route(){
   const h = location.hash.slice(1);
   if (h.startsWith('apply-')) { ui.view = 'apply'; ui.want = h.slice(6); }
-  else ui.view = ['submitted','apply','skills','answers','research'].includes(h) ? h : 'submitted';
+  else ui.view = ['submitted','apply','skills','answers','research','settings'].includes(h) ? h : 'submitted';
   if (ui.view !== 'skills') ui.skFresh = null;
   ui.showFallback = null; render();
 }
@@ -2274,6 +2554,7 @@ async function setupDesktop(){
   if (!desktop) return;
   if (!desktop.fs) {
     const st = await desktop.install?.state().catch(() => 'unavailable');
+    ui.install = st; if (ui.view === 'settings' && main.dataset.ready) render();
     const btn = $('#install');
     if (st === 'available') { btn.hidden = false; btn.onclick = () => desktop.install.request().then(r => { if (r === 'installed') { btn.hidden = true; toast('Installing… open "JOBS" from your apps.'); } }).catch(() => toast('Install failed.')); }
     return;

@@ -15,18 +15,15 @@ Open `preview.html` in a browser. It uses an invented applicant and canned repli
 You need a Claude account that can publish artifacts.
 
 1. Clone this repo.
-2. In `index.html`, find "your settings" and edit:
-   - `DEFAULT_FOLDER`: where tailored PDFs are saved (desktop app only)
-   - `PROJECT_ID`: optional, the id in your claude.ai project's address
-   - `TRANSCRIPT_FILE`: optional, your transcript's file name
+2. Optional: in `index.html`, find "your settings" to change the defaults a new tracker starts with. Everything there can also be changed later in the app.
 3. Ask Claude to publish `index.html` as an artifact with the capabilities `db`, `sample`, `downloads` and `desktop`. Opened on its own, the page can't store anything.
-4. Put the new artifact's id in `ARTIFACT_SLUG` and publish again, so Claude in chat can find your tracker.
-5. Open the artifact, go to **Answers**, and fill in your targets, master CV and answer sheet.
+4. Open the artifact and click the gear at the top right (**Settings**). Paste the artifact's address as "This tracker's artifact", so Claude in chat can find your tracker, and optionally your claude.ai project's address. Folders, transcript, follow-up delay and score bands are there too.
+5. Go to **Answers** and fill in your targets, master CV and answer sheet.
 
 ### Auto-fill (optional, macOS)
 Needs Node 20 or newer and JOBS installed as a desktop app.
 
-1. On **Answers**, set the auto-fill script folder to your `filler` folder.
+1. In **Settings** (or on **Answers**), set the auto-fill script folder to your `filler` folder.
 2. Make a tailored CV for an offer, then click **Auto-fill form**. The first run installs Playwright and its browser.
 3. Check every field and submit the form yourself.
 

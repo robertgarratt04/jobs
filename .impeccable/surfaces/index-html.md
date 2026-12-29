@@ -51,3 +51,27 @@ FIRST VIEWPORT: Title and lead; left (wider) the register board; right the log f
 FORM: Boarding Pass and Gate Board, inherited; seed: none (pinned) "create a 'skills' section before 'answers'" (the request) and "Keep visual changes inside that system" (CLAUDE.md, pinning the world).
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+
+# Settings (index.html#settings)
+
+Mode: Operate. The user sets, once and rarely after, how the tracker links to Claude chat, when follow-ups fall due, where the score bands sit, and where files go; then checks what works in this view and exports their data. Reached from a gear at the right end of the top bar, not a nav tab.
+
+Decisions:
+- Desktop app box stays on Answers as well (user's choice); Settings repeats its controls.
+- New optional profile/main fields (user approved): projectId, artifactSlug, transcriptFile, followUpDays, scoreHi, scoreMid. The source constants stay as defaults.
+- Saves per board, with an "Unsaved changes" chip; switches (auto-save, alerts) act at once, as on Answers.
+- About you (added 2026-12-28, the user's request): the answer sheet's essential rows edited as fields, first on the page. Stored in the answer sheet itself, not new fields, so Claude, form answers and auto-fill read them unchanged. "Fill from master CV" copies what the CV already states into empty fields.
+
+## Direction contract (Settings)
+
+THESIS: A switchboard read like the gate board: each setting one ruled row, its name and what it changes on the left, its control and a stamped readout of the effect on the right. Refuses the settings-page default of a sidebar of categories and a wall of toggles.
+
+OWN-WORLD: The JOBS system unchanged: boards with an ink rule under the head, 1px row rules, Martian Mono for values, states and ranges, Public Sans names. Amber only on the "Unsaved changes" chip. The score bands drawn as a stamped three-cell strip in the score colours.
+
+STORY: The user clicks the gear, pastes their project address, sees "Opens claude.ai/project/…" stamped under it, saves; moves the strong band to 75 and watches the strip shift; checks This view says Storage and Claude live.
+
+FIRST VIEWPORT: Title and lead; left (wider) Claude chat, Applications, Files boards; right This view and Your data.
+
+FORM: Boarding Pass and Gate Board, inherited; seed: none (pinned) "create a settings page" (the request) and "Keep visual changes inside that system" (CLAUDE.md).
+
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md.
